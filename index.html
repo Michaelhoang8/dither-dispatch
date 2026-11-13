@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dither Dispatch</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/">DITHER<br />DISPATCH<span>●</span></a>
+      <p>A SMALL DIGITAL PRINT SHOP.<br />FEWER COLORS. MORE CHARACTER.</p>
+      <button id="png">Download print ↗</button>
+    </header>
+    <main>
+      <section class="title">
+        <h1>Make less<br /><em>look like more.</em></h1>
+        <div>
+          <p>
+            One image. A handful of inks.<br />Three different ways to make a
+            mark.
+          </p>
+          <button id="upload">Choose an image</button
+          ><button id="example">Use landscape</button
+          ><input
+            hidden
+            id="image-file"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+          />
+        </div>
+      </section>
+      <div class="print-bar">
+        <span id="source-label">PROCEDURAL LANDSCAPE</span>
+        <div class="methods" aria-label="Print method">
+          <button data-method="nearest">Nearest</button
+          ><button data-method="ordered">Ordered</button
+          ><button data-method="diffusion" aria-pressed="true">
+            Diffusion
+          </button>
+        </div>
+        <span id="dimensions"></span>
+      </div>
+      <section class="prints">
+        <figure>
+          <figcaption>01 / ORIGINAL</figcaption>
+          <canvas
+            id="source"
+            width="192"
+            height="144"
+            aria-label="Original source image"
+          ></canvas>
+        </figure>
+        <figure>
+          <figcaption id="output-label">02 / DIFFUSION</figcaption>
+          <canvas
+            id="output"
+            width="192"
+            height="144"
+            tabindex="0"
+            role="img"
+            aria-label="Quantized print; arrow keys inspect pixels"
+          ></canvas>
+          <p>Click a pixel to inspect. Arrow keys move the inspection point.</p>
+        </figure>
+      </section>
+      <p id="status" role="status"></p>
+      <p id="error" role="alert"></p>
+      <section class="settings">
+        <div>
+          <label
+            >Ink set<select id="palette">
+              <option value="press">Evening press</option>
+              <option value="mono">Black & paper</option>
+              <option value="moss">Moss archive</option>
+              <option value="custom">Custom inks</option>
+            </select></label
+          >
+          <div id="swatches"></div>
+          <label
+            >Palette colors<input
+              id="colors"
+              value="#172b45 #cf6148 #e6b57b #f5ead7"
+              spellcheck="false" /></label
+          ><button id="apply-colors">Set inks</button>
+        </div>
+        <div>
+          <label
+            >Ordered pattern<select id="size">
+              <option>2</option>
+              <option>4</option>
+              <option selected>8</option>
+            </select></label
+          ><label
+            >Ordered spread <output id="spread-label">128</output
+            ><input
+              id="strength"
+              type="range"
+              min="0"
+              max="255"
+              value="128" /></label
+          ><label class="check"
+            ><input id="serpentine" type="checkbox" checked /> Alternate
+            diffusion row direction</label
+          >
+          <p>
+            Settings recompute all three methods. Source pixels are flattened
+            onto white. Processing uses encoded RGB values, not linear-light
+            color.
+          </p>
+        </div>
+        <div class="inspection">
+          <p class="small">UNDER THE LOUPE</p>
+          <div class="loupe-row">
+            <canvas
+              id="loupe"
+              width="144"
+              height="144"
+              aria-label="Nearest-neighbor enlargement of inspected print pixels"
+            ></canvas>
+            <div>
+              <strong id="pixel-position"></strong>
+              <p id="pixel-values"></p>
+            </div>
+          </div>
+          <p id="pixel-help">
+            A 9 × 9 neighborhood, enlarged without smoothing.
+          </p>
+        </div>
+      </section>
+      <section class="evidence">
+        <div>
+          <h2>Texture has a tradeoff.</h2>
+          <p>
+            Nearest-color selection minimizes raw RGB squared error. Dithering
+            redistributes that error spatially. These numbers describe pixels,
+            not perceived print quality.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>RGB MSE</th>
+                <th>PSNR</th>
+                <th>Mean source − print (RGB)</th>
+              </tr>
+            </thead>
+            <tbody id="metrics"></tbody>
+          </table>
+          <p id="balance"></p>
+        </div>
+        <div>
+          <details>
+            <summary>Process notes</summary>
+            <p>
+              Nearest uses squared Euclidean distance in encoded RGB; ties
+              choose the first ink. Ordered dithering adds a centered Bayer
+              threshold offset to all three channels before palette selection.
+              Spread is an artistic control, not a guarantee of unbiased color.
+            </p>
+            <p>
+              Floyd–Steinberg diffusion sends error with weights 7/16, 3/16,
+              5/16, 1/16. Alternating rows mirror the kernel. Working values are
+              not clipped: only selected ink values become output bytes. Error
+              leaving the image is counted instead of redistributed.
+            </p>
+            <p>
+              Source dimensions are limited to 256 × 256. Uploaded PNG, JPEG, or
+              WebP files may be up to 8 MiB and 16 megapixels; larger dimensions
+              are resized proportionally. Canvas previews use nearest-neighbor
+              display scaling; downloaded PNG files retain the exact processing
+              resolution.
+            </p>
+          </details>
+          <details>
+            <summary>Keep the experiment</summary>
+            <p>
+              A session includes source RGB bytes and settings. Evidence
+              contains all three output byte arrays, palette usage, metrics, and
+              SHA-256 fingerprints. Nothing is uploaded.
+            </p>
+            <div class="actions">
+              <button id="save">Save session</button
+              ><button id="open">Open session</button
+              ><button id="evidence">Export evidence</button
+              ><input
+                hidden
+                id="session-file"
+                type="file"
+                accept=".json,application/json"
+              />
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>DITHER DISPATCH / EDITION 001</span
+      ><span>Made of pixels. Printed in the browser.</span>
+    </footer>
+  </body>
+</html>
