@@ -2,6 +2,8 @@
 
 A small local print studio for palette quantization, ordered dithering, and Floyd–Steinberg error diffusion. Compare the same source across all three methods, inspect individual pixels, and export exact-resolution prints and reproducible sessions.
 
+The output sits on a paper-like canvas beside a compact source preview and persistent ink controls. A crosshair links pointer and keyboard selection to the pixel loupe. Method changes fade in briefly; reduced-motion settings disable the transition.
+
 ![The print studio](docs/workbench.png)
 
 ## Run

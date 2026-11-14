@@ -9,28 +9,20 @@
   </head>
   <body>
     <header>
-      <a href="/">DITHER<br />DISPATCH<span>●</span></a>
-      <p>A SMALL DIGITAL PRINT SHOP.<br />FEWER COLORS. MORE CHARACTER.</p>
-      <button id="png">Download print ↗</button>
+      <h1>Dither Dispatch</h1>
+      <div class="actions">
+        <button id="upload">Open image</button
+        ><button id="example">Example</button
+        ><button id="png">Download PNG</button>
+      </div>
+      <input
+        hidden
+        id="image-file"
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+      />
     </header>
     <main>
-      <section class="title">
-        <h1>Make less<br /><em>look like more.</em></h1>
-        <div>
-          <p>
-            One image. A handful of inks.<br />Three different ways to make a
-            mark.
-          </p>
-          <button id="upload">Choose an image</button
-          ><button id="example">Use landscape</button
-          ><input
-            hidden
-            id="image-file"
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-          />
-        </div>
-      </section>
       <div class="print-bar">
         <span id="source-label">PROCEDURAL LANDSCAPE</span>
         <div class="methods" aria-label="Print method">
@@ -42,96 +34,106 @@
         </div>
         <span id="dimensions"></span>
       </div>
-      <section class="prints">
-        <figure>
-          <figcaption>01 / ORIGINAL</figcaption>
-          <canvas
-            id="source"
-            width="192"
-            height="144"
-            aria-label="Original source image"
-          ></canvas>
-        </figure>
-        <figure>
-          <figcaption id="output-label">02 / DIFFUSION</figcaption>
-          <canvas
-            id="output"
-            width="192"
-            height="144"
-            tabindex="0"
-            role="img"
-            aria-label="Quantized print; arrow keys inspect pixels"
-          ></canvas>
-          <p>Click a pixel to inspect. Arrow keys move the inspection point.</p>
-        </figure>
-      </section>
+      <div class="workspace">
+        <section class="prints">
+          <figure>
+            <figcaption>01 / ORIGINAL</figcaption>
+            <canvas
+              id="source"
+              width="192"
+              height="144"
+              aria-label="Original source image"
+            ></canvas>
+          </figure>
+          <figure>
+            <figcaption id="output-label">02 / DIFFUSION</figcaption>
+            <div class="output-stage">
+              <div class="output-image">
+                <span id="pixel-marker" aria-hidden="true"></span
+                ><canvas
+                  id="output"
+                  width="192"
+                  height="144"
+                  tabindex="0"
+                  role="img"
+                  aria-label="Quantized print; arrow keys inspect pixels"
+                ></canvas>
+              </div>
+            </div>
+            <p>
+              Click a pixel to inspect. Arrow keys move the inspection point.
+            </p>
+          </figure>
+        </section>
+
+        <section class="settings" aria-label="Print settings">
+          <div>
+            <label
+              >Ink set<select id="palette">
+                <option value="press">Evening press</option>
+                <option value="mono">Black & paper</option>
+                <option value="moss">Moss archive</option>
+                <option value="custom">Custom inks</option>
+              </select></label
+            >
+            <div id="swatches"></div>
+            <label
+              >Palette colors<input
+                id="colors"
+                value="#172b45 #cf6148 #e6b57b #f5ead7"
+                spellcheck="false" /></label
+            ><button id="apply-colors">Set inks</button>
+          </div>
+          <div>
+            <label
+              >Ordered pattern<select id="size">
+                <option>2</option>
+                <option>4</option>
+                <option selected>8</option>
+              </select></label
+            ><label
+              >Ordered spread <output id="spread-label">128</output
+              ><input
+                id="strength"
+                type="range"
+                min="0"
+                max="255"
+                value="128" /></label
+            ><label class="check"
+              ><input id="serpentine" type="checkbox" checked /> Alternate
+              diffusion row direction</label
+            >
+            <p>
+              Settings recompute all three methods. Source pixels are flattened
+              onto white. Processing uses encoded RGB values, not linear-light
+              color.
+            </p>
+          </div>
+          <div class="inspection">
+            <p class="small">PIXEL INSPECTOR</p>
+            <div class="loupe-row">
+              <canvas
+                id="loupe"
+                width="144"
+                height="144"
+                aria-label="Nearest-neighbor enlargement of inspected print pixels"
+              ></canvas>
+              <div>
+                <strong id="pixel-position"></strong>
+                <p id="pixel-values"></p>
+              </div>
+            </div>
+            <p id="pixel-help">
+              A 9 × 9 neighborhood, enlarged without smoothing.
+            </p>
+          </div>
+        </section>
+      </div>
       <p id="status" role="status"></p>
       <p id="error" role="alert"></p>
-      <section class="settings">
-        <div>
-          <label
-            >Ink set<select id="palette">
-              <option value="press">Evening press</option>
-              <option value="mono">Black & paper</option>
-              <option value="moss">Moss archive</option>
-              <option value="custom">Custom inks</option>
-            </select></label
-          >
-          <div id="swatches"></div>
-          <label
-            >Palette colors<input
-              id="colors"
-              value="#172b45 #cf6148 #e6b57b #f5ead7"
-              spellcheck="false" /></label
-          ><button id="apply-colors">Set inks</button>
-        </div>
-        <div>
-          <label
-            >Ordered pattern<select id="size">
-              <option>2</option>
-              <option>4</option>
-              <option selected>8</option>
-            </select></label
-          ><label
-            >Ordered spread <output id="spread-label">128</output
-            ><input
-              id="strength"
-              type="range"
-              min="0"
-              max="255"
-              value="128" /></label
-          ><label class="check"
-            ><input id="serpentine" type="checkbox" checked /> Alternate
-            diffusion row direction</label
-          >
-          <p>
-            Settings recompute all three methods. Source pixels are flattened
-            onto white. Processing uses encoded RGB values, not linear-light
-            color.
-          </p>
-        </div>
-        <div class="inspection">
-          <p class="small">UNDER THE LOUPE</p>
-          <div class="loupe-row">
-            <canvas
-              id="loupe"
-              width="144"
-              height="144"
-              aria-label="Nearest-neighbor enlargement of inspected print pixels"
-            ></canvas>
-            <div>
-              <strong id="pixel-position"></strong>
-              <p id="pixel-values"></p>
-            </div>
-          </div>
-          <p id="pixel-help">
-            A 9 × 9 neighborhood, enlarged without smoothing.
-          </p>
-        </div>
-      </section>
       <section class="evidence">
         <div>
-          <h2>Texture has a tradeoff.</h2>
+          <h2>Method comparison</h2>
           <p>
             Nearest-color selection minimizes raw RGB squared error. Dithering
             redistributes that error spatially. These numbers describe pixels,
@@ -174,7 +176,7 @@
             </p>
           </details>
           <details>
-            <summary>Keep the experiment</summary>
+            <summary>Session and evidence</summary>
             <p>
               A session includes source RGB bytes and settings. Evidence
               contains all three output byte arrays, palette usage, metrics, and
@@ -195,9 +197,5 @@
         </div>
       </section>
     </main>
-    <footer>
-      <span>DITHER DISPATCH / EDITION 001</span
-      ><span>Made of pixels. Printed in the browser.</span>
-    </footer>
   </body>
 </html>

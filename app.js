@@ -39,7 +39,7 @@ function run() {
     results = null;
     controls();
     $("error").textContent = "";
-    $("status").textContent = "Setting the inks…";
+    $("status").textContent = "Processing image…";
     $("spread-label").textContent = o.strength;
     worker.postMessage({ id: ++id, image: source, options: o });
   } catch (e) {
@@ -78,6 +78,13 @@ function render() {
   const result = results.find((r) => r.method === method);
   paint($("source"), source);
   paint($("output"), result);
+  document.querySelector(".output-image").style.width =
+    `${(source.width / source.height) * 430}px`;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    $("output").animate([{ opacity: 0.55 }, { opacity: 1 }], {
+      duration: 350,
+      easing: "ease-out",
+    });
   $("source-label").textContent = name;
   $("dimensions").textContent = `${source.width} × ${source.height} PIXELS`;
   $("output-label").textContent = "02 / " + method.toUpperCase();
@@ -120,6 +127,8 @@ function inspect() {
   const r = results.find((r) => r.method === method);
   pixel.x = Math.max(0, Math.min(source.width - 1, pixel.x));
   pixel.y = Math.max(0, Math.min(source.height - 1, pixel.y));
+  $("pixel-marker").style.left = `${(100 * (pixel.x + 0.5)) / source.width}%`;
+  $("pixel-marker").style.top = `${(100 * (pixel.y + 0.5)) / source.height}%`;
   const p = pixel.y * source.width + pixel.x;
   $("pixel-position").textContent = `(${pixel.x}, ${pixel.y})`;
   $("pixel-values").textContent =
