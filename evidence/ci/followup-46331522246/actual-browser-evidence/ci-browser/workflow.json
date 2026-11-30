@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "checks": [
+    "Actual retained source, frame and both local fonts loaded",
+    "Explicit playback advances; pause refreshes pixel/frame/export identity",
+    "Source-clock playback is cancelled by an explicit scrub",
+    "Actual native JSON/GIF/PNG downloads match exact report and decoded frame",
+    "Actual form submitted immutable settings; native verification completed, selected output canvas RGB exactly matches frame 0 digest, PNG export is enabled and all 12 thumbnails decoded before capture",
+    "Completed local run survives page reload",
+    "Settled390px viewport has no horizontal overflow and both16px content gutters",
+    "Preserved still-image lab renders with dark custom-font styling",
+    "No unexpected browser JavaScript or console errors"
+  ],
+  "browser": "Actual hosted Chromium through Playwright1.58.0",
+  "viewport_geometry": {
+    "width": 390,
+    "scroll": 390,
+    "main": {
+      "left": 0,
+      "right": 390
+    },
+    "visible": [
+      {
+        "name": "masthead",
+        "left": 0,
+        "right": 390
+      },
+      {
+        "name": "MAIN",
+        "left": 0,
+        "right": 390
+      },
+      {
+        "name": "editing-room",
+        "left": 16,
+        "right": 374
+      },
+      {
+        "name": "picture-column",
+        "left": 16,
+        "right": 374
+      },
+      {
+        "name": "viewer",
+        "left": 16,
+        "right": 374
+      },
+      {
+        "name": "inspector",
+        "left": 16,
+        "right": 374
+      }
+    ]
+  },
+  "encoding_run_id": "b05e3f81-3593-400b-bf8d-c3fc53c87aa4",
+  "console_errors": [],
+  "scope": "Full-source media workflows. These captures/recording are separate from parent CUA screenshots; no network streaming or browser timing guarantee is asserted."
+}

@@ -16,4 +16,12 @@ The original recording is hosted Chromium output at 1440 × 1000. The MP4 is a d
 
 ![Hosted mobile workflow](../evidence/ci/actual-browser-evidence/ci-browser/mobile.png)
 
-The initial run's `actual-encode.png` was captured after report availability but before its asynchronous canvas decode finished. It is retained unchanged as a capture-timing defect, rather than presented as a finished view. The browser script now waits for the matching decoded frame, enabled frame download and actual canvas pixels before that capture. A follow-up hosted run is pending. The nine parent-operated screenshots in the main README already show fully rendered application states.
+The initial run's `actual-encode.png` was captured after report availability but before its asynchronous canvas decode finished. It is retained unchanged as a capture-timing defect, rather than presented as a finished view. A first follow-up exposed a test assumption that a new encode reset the selected frame; the app intentionally preserves it. The final capture explicitly selects frame 0 and waits for the exact output-canvas RGB digest, enabled PNG download and all twelve decoded filmstrip thumbnails.
+
+## Completed capture follow-up
+
+[Run 46331522246](https://github.com/Michaelhoang8/dither-dispatch/actions/runs/46331522246) passed all four jobs at `072b2c38d902d0716f3a6cf8a399dc5c893d0587`. Its [original browser artifact](../evidence/ci/followup-46331522246/retention.json) is retained with the [run and artifact digests](../evidence/ci/followup-46331522246/run.json). The downloaded GIF's 164 composited frames and delays, source identity and frame-37 PNG were [independently rechecked](../evidence/ci/followup-46331522246/browser-download-rechecked.json).
+
+[Play the corrected 14.72-second workflow](../evidence/ci/followup-46331522246/actual-browser-evidence/ci-browser/workflow.mp4) · [Original WebM](../evidence/ci/followup-46331522246/actual-browser-evidence/ci-browser/video/3f1709c6a4e0f7e1d82dcf34dc735eec.webm) · [Transcode details](../evidence/ci/followup-46331522246/actual-browser-evidence/ci-browser/recording.json)
+
+![Actual submitted encode after matching output pixels and decoded filmstrip are ready](../evidence/ci/followup-46331522246/actual-browser-evidence/ci-browser/actual-encode.png)

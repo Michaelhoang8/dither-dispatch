@@ -94,4 +94,4 @@ Original code is [MIT](LICENSE). Footage and derived media retain [CC BY 4.0](so
 
 ## Hosted execution and recording
 
-The first hosted run passed Linux Python 3.11/3.13, Windows Python 3.13 and Chromium. [Retained results and capture limitations](docs/CI.md) include the three independently rechecked native media sets. [Watch the actual 14.68-second workflow](evidence/ci/actual-browser-evidence/ci-browser/workflow.mp4).
+Hosted checks passed Linux Python 3.11/3.13, Windows Python 3.13 and Chromium. [Retained results and capture provenance](docs/CI.md) include the three independently rechecked native media sets and the corrected capture workflow. [Watch the actual 14.72-second workflow](evidence/ci/followup-46331522246/actual-browser-evidence/ci-browser/workflow.mp4).
