@@ -1,0 +1,48 @@
+{
+  "schema": "dither-sources/v1",
+  "acquired_utc": "2026-11-29T23:42:21.867594+00:00",
+  "project": "Coffee Run",
+  "publisher": "Blender Studio / Blender Foundation",
+  "attribution": "(CC) Blender Foundation | studio.blender.org",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher_license_url": "https://studio.blender.org/projects/coffee-run/pages/licensing/",
+  "publisher_license_response_sha256": "bfc7f3d829608ea38f531966a4055b48f89dd73671b5a0f91add5b31435fe8e7",
+  "license_scope": "Both asset responses explicitly link CC BY 4.0. Project-wide notice separately confirms this license; logos and non-project materials are excluded.",
+  "metadata_hash_note": "Hashes bind the public HTML responses observed at acquisition. Ephemeral signed download queries are not retained. Stable publisher download URLs and exact media hashes are retained.",
+  "clips": [
+    {
+      "id": "restaurant",
+      "publisher_asset_id": 3300,
+      "title": "04-restaurant_15",
+      "file": "sources/restaurant.mp4",
+      "bytes": 1857535,
+      "sha256": "b8b0162f6a377eaf4d689ec3485ec3e8b3a4fc6d034c7980f2823c1fada25092",
+      "asset_page": "https://studio.blender.org/projects/api/assets/3300/?site_context=featured_artwork",
+      "download_url": "https://studio.blender.org/download-source/files/54/54d81d3d833b4d33987e7e20579a24b9/54d81d3d833b4d33987e7e20579a24b9-800p.mp4",
+      "publisher_metadata_response_sha256": "fb1002a891747feb5ec2a792eb702e7d66c34a4f86223c8a46828327d7ccfc21",
+      "license": "CC-BY-4.0",
+      "kind": "Complete production lighting preview; not a final-film excerpt",
+      "probe_sha256": "2da8370e1cd0dc4b51e237a4bf6d0c0e12fb5ed9ec5ff54bac2364a82447f052"
+    },
+    {
+      "id": "cafe",
+      "publisher_asset_id": 3318,
+      "title": "08-cafe_10",
+      "file": "sources/cafe.mp4",
+      "bytes": 1406848,
+      "sha256": "dcfb36f21f32ff16c4917aed26cabec63ab9d87a38fb39b63d285164b4faeb3a",
+      "asset_page": "https://studio.blender.org/projects/api/assets/3318/?site_context=featured_artwork",
+      "download_url": "https://studio.blender.org/download-source/files/9c/9c006cd67ad249bfabb028a112f2aed8/9c006cd67ad249bfabb028a112f2aed8-800p.mp4",
+      "publisher_metadata_response_sha256": "79db1c6fc7aa7f8d823140223c83eccfbe5d8ec43267422014d4ea5a58868c8d",
+      "license": "CC-BY-4.0",
+      "kind": "Complete production lighting preview; not a final-film excerpt",
+      "probe_sha256": "4970095ff85078693c74ed0d875424e0e442bddd544d731f97456734f9c37664"
+    }
+  ],
+  "legalcode": {
+    "file": "sources/CC-BY-4.0.txt",
+    "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+    "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "acquisition_note": "Exact CC BY4.0 legal-code bytes reused from the previously verified local public-license copy; this turn direct legalcode.txt fetch returned403. Individual publisher asset notices independently assert CC BY4.0."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "dither-catalog/v1",
+  "runs": [
+    {
+      "id": "restaurant-global32-bayer",
+      "directory": "evidence/runs/restaurant-global32-bayer",
+      "report_sha256": "aab0bde7f18460e10d66489c864cab2f2a5e2a9e51174e1ef6cd23222e6fae04",
+      "output_sha256": "70251b97c166f1c1ec14401f704a6dcb75f889d435375a3b27071114065cb6ff"
+    },
+    {
+      "id": "restaurant-global32-none",
+      "directory": "evidence/runs/restaurant-global32-none",
+      "report_sha256": "de52f217b1560b9e12d7090f76cac66376f024ff061f56791e4fa089c00787c7",
+      "output_sha256": "b2570b71e732afd194cfb2b9b1cacfb48f60bbb024b9297c68a3b6cb3bb0e620"
+    },
+    {
+      "id": "restaurant-frame32-bayer",
+      "directory": "evidence/runs/restaurant-frame32-bayer",
+      "report_sha256": "16891d742dc63bfd4b5f64f9cfcb97c1f94509a387a05fe4b9830e4853c8c08d",
+      "output_sha256": "7aee25bde737cbf059d1ae73606e21c629fd02f9e7bef0915c8f87e98bfea535"
+    },
+    {
+      "id": "restaurant-global64-sierra",
+      "directory": "evidence/runs/restaurant-global64-sierra",
+      "report_sha256": "a7b0df64674b8d4bd0fcbb52ef795dcef128afb8ef7252f363b25227ab7edafa",
+      "output_sha256": "8b1efcda60ce01ce6608be75a861c869d73f588c1ec74e07a02c7284bd1f7426"
+    },
+    {
+      "id": "cafe-global32-bayer",
+      "directory": "evidence/runs/cafe-global32-bayer",
+      "report_sha256": "034fd014172bf0df93c036f4b4276892ac50e85f333ae3cd243a2f0cd83f8a2f",
+      "output_sha256": "79a2dd105ca576144c3ed780a055a2623f8d26e27ff9bdeb7a98e16631ce602f"
+    },
+    {
+      "id": "cafe-frame32-none",
+      "directory": "evidence/runs/cafe-frame32-none",
+      "report_sha256": "122c79b31682c30f0f1f03ea4d52846c4d7b9bbdb08bb5da65f6381fa376bb85",
+      "output_sha256": "cbe534ded64ce377eb1b451314448868ffe09fae6755d58d33f2dc886f7fef16"
+    }
+  ]
+}

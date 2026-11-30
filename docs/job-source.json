@@ -1,0 +1,25 @@
+{
+  "verified_utc": "2026-11-29T23:42:40.857094+00:00",
+  "employer": "Xsolla",
+  "title": "Video Streaming Engineer",
+  "location": "Canada",
+  "workplace": "remote",
+  "official_url": "https://jobs.lever.co/xsolla/e0cee92b-d327-4f37-a148-310de5a35350",
+  "official_api": "https://api.lever.co/v0/postings/xsolla/e0cee92b-d327-4f37-a148-310de5a35350?mode=json",
+  "response_sha256": "b7f579a4ec875fd487d896b79a43943c0e49a71de9c08602f5a54dd590fc660a",
+  "created_utc": "2026-01-20T22:10:29.754000+00:00",
+  "status": "Official Lever API returned the posting and apply URL at verification; direct web reader returned 403. This is a recent primary role reference, not a promise of vacancy availability.",
+  "level": "Experienced stretch reference; no junior eligibility claim.",
+  "summary": "The role develops and troubleshoots video pipelines using FFmpeg and other media frameworks, addresses codec/container behavior and video quality, and documents engineering workflows.",
+  "implemented_mapping": [
+    "Actual FFmpeg decoding, scaling, palette generation and GIF encoding",
+    "Independent decoded-frame and container/timestamp verification",
+    "Measured output error, file size and reproducible troubleshooting evidence"
+  ],
+  "outside_scope": [
+    "Live streaming and network delivery",
+    "CEF and GStreamer",
+    "Production latency/reliability and cloud deployment",
+    "New Rust or C++ modules"
+  ]
+}

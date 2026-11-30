@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png -text
+*.jpg -text
+*.gif -text
+*.mp4 -text
+*.webm -text
+*.ttf -text
+sources/CC-BY-4.0.txt -text -whitespace
+studio/fonts/*OFL.txt -text -whitespace

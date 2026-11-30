@@ -1,0 +1,20 @@
+{
+  "reviewed_at": "2026-11-30T00:22:48.949148+00:00",
+  "scope": "Read-only formula, GIF-container and source/tool identity review of the four named files. No media decoding, subprocess execution, application/browser/service access, benchmarks or independent test runs were performed by this reviewer.",
+  "findings": [],
+  "checked": [
+    "Exact nonnegative half-up24Hz-to-centisecond boundaries and per-frame delay checks.",
+    "RGB MSE divides total squared error by frame_count*height*width*3; per-channel bias uses frame_count*height*width; zero-MSE PSNR becomes JSON null.",
+    "Temporal residual is mean squared change of output-minus-reference error, averaged over n-1consecutive transitions; explicitly not perceptual flicker.",
+    "Bounded GIF dimensions/frame counts/subblocks, palette/transparency indices, rectangles and supported extension/control fields.",
+    "Independent Pillow and FFmpeg composited-pixel equality is asserted in implementation; this review did not execute those decoders.",
+    "Source, binary and method identity checked at admission/completion; exported artifacts and reconstructed reference frames are hash-bound."
+  ],
+  "limits": "Encoded RGB under a declared limited-range BT.709 interpretation of untagged source; no colorimetric or perceptual ground-truth claim. Trust boundary remains locally owned immutable source/tool files.",
+  "source_sha256": {
+    "studio/gif.py": "681d2fb794e50fd4590c0bad8f847869d9c89dfe2853948bc609625e89fe2212",
+    "studio/media.py": "5b82e15d085526f80db0ba412c063217f6096dcc867e2263aba8dc4f745a0681",
+    "studio/pipeline.py": "bd50da1180c7eb250f482c54a84ef5a1bc9903f72fb5385acdfcd92602dfef3c",
+    "studio/engine.py": "eedb8703c698deeb721bc7870971a49cbb95064f08d650c215e986341ddde076"
+  }
+}

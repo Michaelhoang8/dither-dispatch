@@ -1,51 +1,93 @@
 # Dither Dispatch
 
-A small local print studio for palette quantization, ordered dithering, and Floyd–Steinberg error diffusion. Compare the same source across all three methods, inspect individual pixels, and export exact-resolution prints and reproducible sessions.
+A palette-animation workbench that encodes real Blender Studio footage with FFmpeg, checks every composited frame with a second decoder, and exposes the trade-offs between palette scope, dithering, file size and timing.
 
-The output sits on a paper-like canvas beside a compact source preview and persistent ink controls. A crosshair links pointer and keyboard selection to the pixel loupe. Method changes fade in briefly; reduced-motion settings disable the transition.
+The interface centers a frame viewer, horizontal filmstrip and contextual palette/timing/error inspection. It supports reference/output wipes, a pixel inspector, explicit playback on either the source or GIF timeline, immutable local encodes, cancellation, and GIF/PNG/evidence downloads. The original still-image quantizer remains at `/legacy` with its existing mathematical tests.
 
-![The print studio](docs/workbench.png)
+![Restaurant frame 59, reference/output wipe and palette inspection](docs/screenshots/overview.jpg)
 
-## Run
+## Actual sources and measured results
 
-Python 3.10+ serves the app. Node 22+ runs development checks. No packages, build step, accounts, or external services.
+Two complete **Coffee Run production lighting previews**, `04-restaurant_15` and `08-cafe_10`, are included with their original bytes. They are not final-film excerpts. They total **3,264,383 bytes**, contain **164 and 151 frames** at **24 fps**, and are licensed **CC BY 4.0**. Attribution: **(CC) Blender Foundation | studio.blender.org**. [Source manifest](sources/manifest.json) · [Publisher license](https://studio.blender.org/projects/coffee-run/pages/licensing/)
+
+All six retained exports use 320 × 134 encoded-RGB references. One palette entry is reserved for transparency, so a budget of 32 permits at most 31 quantized opaque colors. These are measured comparisons, not a universal ranking of dithering methods.
+
+| Clip / palette / dither | GIF bytes | RGB MSE | PSNR dB | Temporal residual MSE |
+| --- | ---: | ---: | ---: | ---: |
+| Restaurant / whole clip, 32 / Bayer | 1,460,623 | 103.696 | 27.973 | 75.955 |
+| Restaurant / whole clip, 32 / none | 1,238,193 | 99.816 | 28.139 | 75.518 |
+| Restaurant / per frame, 32 / Bayer | 1,766,146 | 57.348 | 30.546 | 60.840 |
+| Restaurant / whole clip, 64 / Sierra | 2,845,748 | 95.373 | 28.337 | 151.284 |
+| Café / whole clip, 32 / Bayer | 876,941 | 91.383 | 28.522 | 46.424 |
+| Café / per frame, 32 / none | 1,633,300 | 111.998 | 27.639 | 99.156 |
+
+Pillow and FFmpeg agree on **every decoded RGB byte in all 958 output frames**. An [independent reconciliation](evidence/independent-reconciliation.json), which imports no application modules, reconstructs source references and verifies every frame hash, delay, per-frame metric and aggregate metric. Original source timestamps were separately checked with [ffprobe](evidence/source-probe-verification.json).
+
+Neither source declares color metadata. The project explicitly assumes limited-range BT.709 YUV and converts to full-range encoded RGB; it does not claim knowledge of the original artistic color pipeline. RGB MSE/PSNR are not perceptual scores. Temporal residual error measures changes in quantization error, not human flicker perception.
+
+## Run locally
+
+Python 3.11+ and Node 22+ are covered by the authored CI configuration. No account, API key, Docker or cloud service is needed.
 
 ```sh
-python run.py --port 8000
+python -m venv .venv
+# Activate .venv for your shell.
+python -m pip install -r requirements-lock.txt
+python run.py --port 8916
 ```
 
-Open http://127.0.0.1:8000. The default landscape is generated locally. Choose an image or one of three ink sets, edit a custom 2–16-color palette, and compare the print methods. Click the output or use arrow keys to inspect its pixels and a magnified 9 × 9 neighborhood.
+Open <http://127.0.0.1:8916/>. Select an encode, scrub a frame, inspect its palette or timing, then open **Encode settings** to run a native encode. Playback starts only after an explicit click and verified preload. Its clock is a nominal schedule; browser refresh can skip frames. Scrubbing, selection changes and hidden tabs pause it.
 
-## Processing
+One worker owns one local SQLite ledger. Requests freeze source bytes, options and implementation identity. A result is exportable only after validation and its report digest commits to the ledger. Cancelled, failed and interrupted work has no partial export. A real [owner-loss drill](evidence/owner-loss.json) kills a controlled process, confirms its FFmpeg child stops, then checks recovery and export rejection.
 
-- **Nearest:** choose the palette color with minimum squared Euclidean RGB distance; equal distances choose the first palette entry.
-- **Ordered:** add `spread × ((Bayer[y,x] + 0.5) / size² − 0.5)` to each source channel before nearest-color selection. Patterns are 2 × 2, 4 × 4, or 8 × 8; spread is an integer 0–255. This is a configurable color perturbation, not an unbiased palette estimator.
-- **Diffusion:** distribute the selected-color error with Floyd–Steinberg weights 7/16, 3/16, 5/16, and 1/16. Optional alternating row direction mirrors the kernel. Working channel values are floating point and are **not clipped**. Contributions beyond the image boundary are recorded, not redistributed.
-
-The diffusion accounting check compares the total source-minus-output error with discarded boundary error for each channel. All three outputs contain only exact palette colors. RGB MSE, PSNR, per-channel mean bias, and ink usage are available for every method. Exact reproduction has zero MSE and an `Exact` display; JSON uses null for its infinite PSNR.
-
-These calculations use encoded RGB bytes, not linear light or a perceptual color space. Nearest minimizes raw MSE among palette choices; diffusion can have higher pixel error while producing useful texture. Metrics do not measure subjective visual quality.
-
-![Default diffusion print at its native resolution](docs/example-print.png)
-
-## Files and boundaries
-
-PNG, JPEG, and WebP uploads are limited to 8 MiB and 16 decoded megapixels. Images are proportionally reduced to at most 256 pixels per side and alpha-composited onto white. Sessions preserve the resulting RGB source, rather than the original file or its metadata. Custom palette values use six-digit `#RRGGBB` notation. Session imports are limited to 3 MB and strictly validate options before assigning browser controls.
-
-PNG downloads preserve the processing dimensions. Browser previews use nearest-neighbor display scaling, which may still look different at different display zoom levels. Session JSON contains source RGB bytes, palette, options, and selected method. Evidence JSON includes all three outputs, palette-index arrays, usage counts, metrics, and SHA-256 hashes of raw RGB bytes. Hashes identify pixels; they are not authentication signatures.
-
-Processing runs in a module worker. Stale worker responses are ignored and invalid palette drafts disable exports. There is no server-side image storage, external upload, persistence without a download, color-profile workflow, or physical printer integration.
-
-## Verification
+## Reproduce and verify
 
 ```sh
-npm test
-npm run check
+python scripts/acquire_sources.py
+python scripts/qualify.py
+python scripts/reconcile.py
+python scripts/verify_lifecycle.py
 python -m unittest discover -s tests -v
+node --test
+npm run check
 ```
 
-Eight Node tests cover Bayer thresholds, balanced monochrome patterns, nearest-color ties, 200 generated-image diffusion accounting cases in both row directions, an independent scalar diffusion recurrence, exact palette identity, error comparisons, strict sessions, and malformed inputs. A Python HTTP test covers the static server boundary. CI uses Node 22/24 on Ubuntu and Node 24 on Windows.
+`qualify.py` regenerates the six comparisons. Each report records the actual executable hash, version, arguments and measured times. Timings are single local observations; no speedup or platform-independent byte identity is claimed. CI regenerates and reconciles outputs separately on each runner.
 
-Browser checks exercised zero-spread equivalence, keyboard inspection, invalid palettes, PNG import, session restoration, and exports. An independent Python implementation reproduced all 82,944 output pixels across the three default methods, including threshold ordering, palette choices, hashes, MSE, and boundary accounting. The exported PNG matched those pixels; restoring the saved session produced a byte-identical PNG. Importing that print yielded zero error for nearest and diffusion.
+Local verification passed **36 Python tests and 16 Node tests**, including preserved legacy tests, actual HTTP downloads/sequence bytes, concurrent admission/idempotency, cancellation/publication races, implementation drift, six rehashed corruption mutations, and stale async UI results. [Validation record](evidence/local-validation.json). A separate [numerical source review](evidence/numerical-review.json) documents its narrower, source-only scope. Hosted browser automation is authored separately; execution and recordings are reported only after an actual run.
 
-Implementation background: [Tanner Helland's dithering algorithms and source code](https://tannerhelland.com/2012/12/28/dithering-eleven-algorithms-source-code.html).
+## Running application evidence
+
+The [browser session](evidence/browser-session.json) records actual playback, frame inspection, a newly submitted Café encode, cancellation and mobile/legacy checks. These are screenshots of the running application. Their [manifest](docs/screenshots/manifest.json) records decoded dimensions and exact hashes; the session distinguishes captures before and after two UI-only corrections.
+
+The browser-created 16-color, per-frame Sierra encode completed all 151 Café frames. Its downloaded [GIF](evidence/browser-animation.gif), [frame 68 PNG](evidence/browser-frame-68.png) and [JSON report](evidence/browser-encode.json) match the live SQLite record and every composited frame. [Download verification](evidence/browser-export-verification.json) · [Independent source/quality reconciliation, 1,109 total frames](evidence/browser-native-reconciliation.json). At pixel (160, 67), frame 68 changes from RGB (179, 107, 138) to (137, 115, 128), matching the inspector.
+
+![Actual browser-created Café encode, frame 68](docs/screenshots/browser-encode.jpg)
+
+![Source PTS and GIF centisecond timing inspection](docs/screenshots/timing.jpg)
+
+![Encoded RGB error and temporal residual inspection](docs/screenshots/error.jpg)
+
+![Source frame and declared color conversion](docs/screenshots/source.jpg)
+
+The settings capture shows the reopened drawer configured for Café, 16 colors, per-frame palettes and Sierra. It is not a capture of the original submission instant.
+
+![Reopened encode settings](docs/screenshots/encode-settings.jpg)
+
+A separate Restaurant 256-color encode was cancelled during validation. Its seven ledger events, absent staging directory, HTTP export rejection and post-cancellation absence of child processes were [independently checked](evidence/browser-cancellation-verification.json). This snapshot does not establish the historical child PID or a kill-latency guarantee.
+
+![Actual terminal cancellation, with no verified output or exports](docs/screenshots/cancellation.jpg)
+
+![Mobile workbench with loaded filmstrip and no page overflow](docs/screenshots/mobile.jpg)
+
+![Preserved still-image diffusion workflow](docs/screenshots/legacy.jpg)
+
+## Job mapping and limits
+
+The rebuild maps to FFmpeg/media-processing, video-quality troubleshooting and documentation responsibilities in Xsolla's Canadian **Video Streaming Engineer** posting. Its official Lever API was verified; it is an **experienced stretch reference**, not a junior eligibility claim. [Primary role and restricted scope](docs/job-source.json).
+
+There is no live streaming, CDN, CEF, GStreamer, DRM, adaptive-bitrate delivery, production authentication, or claimed Rust/C++ implementation. Native codec work is FFmpeg's; the authored pipeline, validation, ledger and service are Python, with a JavaScript browser instrument.
+
+[Architecture and math](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Provenance and licenses](docs/PROVENANCE.md) · [Interview walkthrough](docs/INTERVIEW.md) · [Preserved still-image scope](docs/LEGACY.md)
+
+Original code is [MIT](LICENSE). Footage and derived media retain [CC BY 4.0](sources/CC-BY-4.0.txt). Anybody and Commissioner retain their bundled SIL Open Font License notices. FFmpeg is installed through a pinned third-party package and retains its own license; no native executable is committed.

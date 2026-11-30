@@ -1,0 +1,31 @@
+{
+  "publisher": "Google Fonts / font authors",
+  "commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+  "license": "SIL Open Font License1.1; exact author notices retained",
+  "files": [
+    {
+      "file": "studio/fonts/anybody-Anybody[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/anybody/Anybody%5Bwdth%2Cwght%5D.ttf",
+      "bytes": 201352,
+      "sha256": "b184bd7e6ca8348bbaecec98951565729d7e89b7872d4898a1f9981342b5b64c"
+    },
+    {
+      "file": "studio/fonts/anybody-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/anybody/OFL.txt",
+      "bytes": 4486,
+      "sha256": "7f0313b042b462fcae1934436cc747f9fd4433e3b08fd6459a4a5104b0bbd5db"
+    },
+    {
+      "file": "studio/fonts/commissioner-Commissioner[FLAR,VOLM,slnt,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/commissioner/Commissioner%5BFLAR%2CVOLM%2Cslnt%2Cwght%5D.ttf",
+      "bytes": 728952,
+      "sha256": "866b403dd8ab4168858e1e8fca6485eea5c3ea7b99f7342039d083f28d561912"
+    },
+    {
+      "file": "studio/fonts/commissioner-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/commissioner/OFL.txt",
+      "bytes": 4395,
+      "sha256": "4b08a107309a2f4beb9e2ecc10a6af6836fdbbad4d770f4431db8b5e8f3abaa8"
+    }
+  ]
+}

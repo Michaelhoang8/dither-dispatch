@@ -1,0 +1,140 @@
+@font-face {
+  font-family: Anybody;
+  src: url("/studio/fonts/anybody-Anybody[wdth,wght].ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Commissioner;
+  src: url("/studio/fonts/commissioner-Commissioner[FLAR,VOLM,slnt,wght].ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  font-family: Commissioner, sans-serif;
+  color: #eeeede;
+  background: #151714;
+  color-scheme: dark;
+  --red: #f4a67e;
+  --line: #41463b;
+}
+h1,
+.evidence h2 {
+  font-family: Anybody, sans-serif;
+}
+h1 {
+  font-size: 26px;
+}
+.actions {
+  align-items: center;
+}
+.actions a {
+  color: #f4a67e;
+  font-size: 14px;
+  margin-right: 8px;
+  text-underline-offset: 4px;
+}
+button {
+  font-size: 14px;
+}
+button:hover {
+  background: #303625;
+}
+#png,
+#apply-colors {
+  color: #191b13;
+}
+.methods {
+  background: #24291f;
+}
+.methods button[aria-pressed="true"] {
+  background: #f4a67e;
+  color: #191b13;
+}
+.prints {
+  background: #1c2119;
+  border-color: #41463b;
+  background-image: none;
+}
+figure:first-child,
+.output-stage {
+  background: #10160e;
+  box-shadow: none;
+}
+.print-bar,
+figcaption,
+figure p,
+.small,
+table,
+#colors,
+#pixel-position,
+#pixel-values {
+  font-family: Commissioner, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.print-bar,
+figcaption,
+figure p,
+.small,
+figure:first-child figcaption {
+  font-size: 12px;
+}
+figcaption,
+figure p,
+label,
+.settings p,
+.evidence p,
+th,
+#status {
+  color: #bdc3ae;
+}
+label {
+  font-size: 14px;
+}
+.settings p {
+  font-size: 13px;
+}
+select,
+input:not([type="checkbox"]):not([type="range"]) {
+  background: #20271c;
+  color: #eeeede;
+  font-size: 14px;
+}
+#colors {
+  font-size: 12px;
+}
+#pixel-values {
+  font-size: 12px;
+}
+.evidence p {
+  font-size: 14px;
+}
+table {
+  font-size: 13px;
+}
+th {
+  font-size: 12px;
+}
+tr.active {
+  background: #303b25;
+}
+#status,
+#error {
+  font-size: 13px;
+}
+.swatch {
+  border-color: #ffffff40;
+}
+@media (max-width: 520px) {
+  th,
+  td {
+    font-size: 11px;
+  }
+  header .actions {
+    gap: 8px;
+  }
+  header .actions a {
+    flex-basis: 100%;
+  }
+}

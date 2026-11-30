@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-11-30T00:34:16.086257+00:00",
+  "application_imports": false,
+  "run_id": "df34f480-8c42-4a0b-bfe1-fb4832d9160d",
+  "payload": {
+    "options": {
+      "source": "restaurant",
+      "colors": 256,
+      "palette": "per-frame",
+      "dither": "sierra2_4a",
+      "bayer_scale": 3
+    },
+    "source_sha256": "b8b0162f6a377eaf4d689ec3485ec3e8b3a4fc6d034c7980f2823c1fada25092",
+    "implementation": {
+      "method": "palette-animation/v1",
+      "files": {
+        "studio/media.py": "5b82e15d085526f80db0ba412c063217f6096dcc867e2263aba8dc4f745a0681",
+        "studio/pipeline.py": "bd50da1180c7eb250f482c54a84ef5a1bc9903f72fb5385acdfcd92602dfef3c",
+        "studio/gif.py": "681d2fb794e50fd4590c0bad8f847869d9c89dfe2853948bc609625e89fe2212",
+        "studio/native_guard.py": "d7253f83aec3e155047674fe3fca0f3a7f0b29f2115d88e42615883b0bd299a9"
+      },
+      "sha256": "88501a5095a22bfe97e45b48b9cb96c6f781eb5ccccac7de3ab1ddf6bca55d7c"
+    }
+  },
+  "events": [
+    {
+      "run_id": "df34f480-8c42-4a0b-bfe1-fb4832d9160d",
+      "revision": 1,
+      "at": "2026-11-30T00:29:01.413800+00:00",
+      "status": "queued",
+      "phase": "queued",
+      "detail": "Inputs accepted and frozen"
+    },
+    {
+      "run_id": "df34f480-8c42-4a0b-bfe1-fb4832d9160d",
+      "revision": 2,
+      "at": "2026-11-30T00:29:01.420688+00:00",
+      "status": "running",
+      "phase": "starting",
+      "detail": "Worker claimed queued run"
+    },
+    {
+      "run_id": "df34f480-8c42-4a0b-bfe1-fb4832d9160d",
+      "revision": 3,
+      "at": "2026-11-30T00:29:01.589233+00:00",
+      "status": "running",
+      "phase": "decoding",
+      "detail": "Stage entered"
+    },
+    {
+      "run_id": "df34f480-8c42-4a0b-bfe1-fb4832d9160d",
+      "revision": 4,
+      "at": "2026-11-30T00:29:02.294941+00:00",
+      "status": "running",
+      "phase": "encoding",
+      "detail": "Stage entered"
+    },
+    {
+      "run_id": "df34f480-8c42-4a0b-bfe1-fb4832d9160d",
+      "revision": 5,
+      "at": "2026-11-30T00:29:05.335486+00:00",
+      "status": "running",
+      "phase": "validating",
+      "detail": "Stage entered"
+    },
+    {
+      "run_id": "df34f480-8c42-4a0b-bfe1-fb4832d9160d",
+      "revision": 6,
+      "at": "2026-11-30T00:29:06.390477+00:00",
+      "status": "running",
+      "phase": "cancelling",
+      "detail": "Cancellation requested"
+    },
+    {
+      "run_id": "df34f480-8c42-4a0b-bfe1-fb4832d9160d",
+      "revision": 7,
+      "at": "2026-11-30T00:29:06.415040+00:00",
+      "status": "cancelled",
+      "phase": "cancelled",
+      "detail": "Worker reached terminal state"
+    }
+  ],
+  "report_sha256": null,
+  "owned_stage_exists": false,
+  "export_rejections": {
+    "export": {
+      "status": 409,
+      "body": {
+        "error": "Only fully verified, completed runs have exportable results"
+      }
+    },
+    "animation": {
+      "status": 409,
+      "body": {
+        "error": "Only fully verified, completed runs have exportable results"
+      }
+    },
+    "frame/0": {
+      "status": 409,
+      "body": {
+        "error": "Only fully verified, completed runs have exportable results"
+      }
+    }
+  },
+  "process_observation": {
+    "server_pid": 30968,
+    "verified_command": "Repository virtual-environment Python, -m studio.server --port 8916",
+    "surviving_descendants": [],
+    "limits": "A post-cancellation process snapshot, not a historical child-PID trace or kill-latency measurement. The separate owner-loss drill retains that controlled process evidence."
+  },
+  "scope": "Actual read-only SQLite events, absent owned staging directory, live HTTP export rejection and verified server descendant snapshot. No mutation or cancellation was performed by this verifier."
+}
