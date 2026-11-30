@@ -31,8 +31,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 8747,
-      "sha256": "95c4b2f4dc732fe50add76eabbbe336051da3e714bfb555f448a6477d0c9988b",
+      "bytes": 9122,
+      "sha256": "c264502701fb321cfc45b0a506a64d9e30220bf5ef99cb713dec841573ebfa40",
       "encoding": "UTF-8 text normalized to LF"
     },
     {
@@ -49,8 +49,8 @@
     },
     {
       "file": "docs/ARCHITECTURE.md",
-      "bytes": 4717,
-      "sha256": "6e97f4cffccb9b265dc80141315c7f6dcb41b4aab6a60256f517d51465a18288",
+      "bytes": 5801,
+      "sha256": "2bd3fc71dcc008c1341340e626a19845fd1702d405756939fe5a7ff31439e914",
       "encoding": "UTF-8 text normalized to LF"
     },
     {
@@ -900,6 +900,12 @@
       "encoding": "UTF-8 text normalized to LF"
     },
     {
+      "file": "evidence/request-admission-review.json",
+      "bytes": 4205,
+      "sha256": "10ea2c5691388bb46a05919e8525c80e248fb31a7e8103fdf191e62d7a3a5d6f",
+      "encoding": "UTF-8 text normalized to LF"
+    },
+    {
       "file": "evidence/runs/cafe-frame32-none/animation.gif",
       "bytes": 1633300,
       "sha256": "cbe534ded64ce377eb1b451314448868ffe09fae6755d58d33f2dc886f7fef16",
@@ -1105,8 +1111,8 @@
     },
     {
       "file": "scripts/verify_browser.py",
-      "bytes": 13172,
-      "sha256": "0029621139e5042c44bdb489d09603107e9d596378c60a311ab2657a0ff6150b",
+      "bytes": 15633,
+      "sha256": "2adf80ab5d937b747fa7fd127fbcb506f5e40894eaf7293745ff85d2818cec96",
       "encoding": "UTF-8 text normalized to LF"
     },
     {
@@ -1171,8 +1177,8 @@
     },
     {
       "file": "studio/app.js",
-      "bytes": 31962,
-      "sha256": "c4f01273b83df0f41c078acf7ff9c4174ae5c3dc8ba20466ef232e9410a9c829",
+      "bytes": 35528,
+      "sha256": "46d5d15d07d803a00cb8a7d52a8f947af677b689082dcf15f86e6a51ad066e36",
       "encoding": "UTF-8 text normalized to LF"
     },
     {
@@ -1249,8 +1255,8 @@
     },
     {
       "file": "studio/server.py",
-      "bytes": 11548,
-      "sha256": "336390f58abff4cbc6f7f24237ab15ef7c8d8037a5715c0055f9d560cb1a2f1d",
+      "bytes": 12192,
+      "sha256": "a6dca68297f86f07c793c833f549167237768b66938dc5bbc8f3ed86bd2a2b4e",
       "encoding": "UTF-8 text normalized to LF"
     },
     {
@@ -1279,8 +1285,8 @@
     },
     {
       "file": "tests/studio.test.js",
-      "bytes": 5978,
-      "sha256": "5b5838003c2c82009d8c635fd964142981c13c571b7c8f88ddd22d09f98aba8c",
+      "bytes": 10345,
+      "sha256": "918edee66c3cfc849bae98212edfe88df5a6ac00504b3baa3e5fc594ef9f7886",
       "encoding": "UTF-8 text normalized to LF"
     },
     {
@@ -1303,8 +1309,8 @@
     },
     {
       "file": "tests/test_studio_http.py",
-      "bytes": 6739,
-      "sha256": "fac1c1a90d7035603ee3d958a3f35efa8330fe32126074c24ee5ad8c42d42f1a",
+      "bytes": 9820,
+      "sha256": "5396d23667a8a946158204abd013f1b76444f48b96e731a75c153f3faea7b777",
       "encoding": "UTF-8 text normalized to LF"
     },
     {

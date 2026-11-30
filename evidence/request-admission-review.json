@@ -1,0 +1,83 @@
+{
+  "schema": "dither-request-admission/v1",
+  "recorded_utc": "2026-11-30T01:17:38.757934+00:00",
+  "trigger": {
+    "run": 46332913417,
+    "browser_job": 141566623009,
+    "observed": "One HTTP429 console error at final error assertion; original harness did not retain the URL. Prior identical harness passed46331522246.",
+    "attribution_limit": "The specific failing resource cannot be recovered from the retained console message. The following concrete request-lifecycle and repeated-poster defects were found by source review and exercised separately, not inferred as a uniquely proven historical URL."
+  },
+  "fixes": [
+    "Persistent source poster nodes avoid repeated no-store image transfers on completed selections.",
+    "Two active scripted transfers, at most12 queued; matching GETs coalesce, superseded queued work is removed, active body drains before reusing its slot.",
+    "Four server requests remain active; four bounded waiting handlers with10second deadline absorb navigation overlap. Overflow and timeout still return429.",
+    "ConnectionAbortedError is treated as a closed connection instead of trying a second HTTP500 response.",
+    "Hosted response URL/status/resource-type and failed-request diagnostics persist even after assertion failure. Every unexpected HTTP>=400 and console error still fails."
+  ],
+  "executed": {
+    "environment": "Windows / Python3.13 / Node local host; no local browser automation",
+    "full_python_suite": {
+      "passed": 38,
+      "note": "Executed before adding ConnectionError subclass handling; all8 actual HTTP tests reran afterward without abandoned-connection tracebacks."
+    },
+    "node_suite": {
+      "passed": 19,
+      "coverage": [
+        "99 superseded queued requests do not dispatch; maximum2 active transfers persists through logical abort",
+        "Duplicate consumers share one transfer; abort detaches independently; backlog overflow and task failure recover",
+        "Actual source-renderer function creates only2 poster nodes across changed selections",
+        "Existing stale-result and paused-pixel fences retained"
+      ]
+    },
+    "actual_http_suite": {
+      "passed": 8,
+      "coverage": [
+        "Four real HTTP handlers held during decode; client connections closed; three new-document requests wait then all return200",
+        "Four-active admission unchanged; full waiting budget returns429; waiting timeout returns429; capacity recovers",
+        "Real source/output sequence hashes, exports, strict JSON and ledger boundaries remain checked"
+      ]
+    },
+    "syntax": "npm run check passed",
+    "python_lint": "ruff check for changed Python files passed"
+  },
+  "hosted_status": "New hosted rapid60-scrub plus full media workflow authored; execution remains pending parent publication.",
+  "media_scope": "No changes to encoding implementation identity, source bytes, reports, screenshots, retained native outputs or earlier hosted recording.",
+  "files": [
+    {
+      "file": "studio/app.js",
+      "bytes": 35528,
+      "sha256": "46d5d15d07d803a00cb8a7d52a8f947af677b689082dcf15f86e6a51ad066e36",
+      "encoding": "UTF-8 text normalized to LF"
+    },
+    {
+      "file": "studio/server.py",
+      "bytes": 12192,
+      "sha256": "a6dca68297f86f07c793c833f549167237768b66938dc5bbc8f3ed86bd2a2b4e",
+      "encoding": "UTF-8 text normalized to LF"
+    },
+    {
+      "file": "tests/studio.test.js",
+      "bytes": 10345,
+      "sha256": "918edee66c3cfc849bae98212edfe88df5a6ac00504b3baa3e5fc594ef9f7886",
+      "encoding": "UTF-8 text normalized to LF"
+    },
+    {
+      "file": "tests/test_studio_http.py",
+      "bytes": 9820,
+      "sha256": "5396d23667a8a946158204abd013f1b76444f48b96e731a75c153f3faea7b777",
+      "encoding": "UTF-8 text normalized to LF"
+    },
+    {
+      "file": "scripts/verify_browser.py",
+      "bytes": 15633,
+      "sha256": "2adf80ab5d937b747fa7fd127fbcb506f5e40894eaf7293745ff85d2818cec96",
+      "encoding": "UTF-8 text normalized to LF"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "bytes": 5801,
+      "sha256": "2bd3fc71dcc008c1341340e626a19845fd1702d405756939fe5a7ff31439e914",
+      "encoding": "UTF-8 text normalized to LF"
+    }
+  ]
+}

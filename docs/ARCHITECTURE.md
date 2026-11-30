@@ -52,4 +52,8 @@ Files precede the final ledger commit. A crash in that gap can leave private sta
 
 Separate revisions fence detail, frame and list requests. Old bitmaps are closed; exports clear before a new selection. Playback verifies full source/output RGB sequence digests and holds at most two 240-frame arrays. It renders preloaded bytes on a chosen nominal source/GIF schedule. Inspector/pixel updates are throttled while moving and refreshed on Pause; PNG export is disabled while moving.
 
+Scripted HTTP transfers share a two-active, 12-queued scheduler. Identical GETs share a transfer; superseded queued work is removed. Cancelling a consumer does not abort an active transport: its body drains before the slot is reused, because disconnecting fetch does not stop a Python decoder. Source poster nodes persist instead of issuing new no-store image requests on every selection. These are per-document controls, not cross-tab coordination.
+
+For navigation across documents, the server retains four active requests and allows four additional waiting handlers, each for at most ten seconds. Further overload or expiration returns 429. This does not increase native decoding concurrency. Actual loopback tests exercise abandoned connections followed by new-document resources, overload rejection and timeout. Hosted browser checks retain URL/status diagnostics and still reject every unexpected HTTP or console error. See [request admission evidence](../evidence/request-admission-review.json) for the reproduced boundary and the limits of attributing the earlier CI failure.
+
 No autoplay. Hidden tabs, scrubbing, source/run changes and a reduced-motion preference change pause playback. Preview timing is not a measured browser-presentation guarantee.

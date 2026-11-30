@@ -65,6 +65,72 @@ export async function imageResource(
   }
 }
 
+// Cancellation detaches a consumer, not the underlying HTTP transfer. A server
+// cannot cancel its Python decoder just because fetch was aborted. Keep that
+// transfer counted until its body drains, and discard obsolete queued work.
+export class RequestQueue {
+  constructor(limit = 2, backlog = 12) {
+    this.limit = limit;
+    this.backlog = backlog;
+    this.active = 0;
+    this.pending = [];
+    this.shared = new Map();
+  }
+  run(key, task, signal) {
+    if (signal?.aborted)
+      return Promise.reject(new DOMException("Superseded", "AbortError"));
+    let job = key ? this.shared.get(key) : null;
+    if (!job) {
+      if (this.pending.length >= this.backlog)
+        return Promise.reject(
+          new Error("Request queue is full; retry shortly."),
+        );
+      job = { key, task, consumers: new Set(), started: false };
+      this.pending.push(job);
+      if (key) this.shared.set(key, job);
+    }
+    const result = new Promise((resolve, reject) => {
+      const consumer = { resolve, reject, signal };
+      consumer.abort = () => {
+        job.consumers.delete(consumer);
+        signal.removeEventListener("abort", consumer.abort);
+        reject(new DOMException("Superseded", "AbortError"));
+        if (!job.started && !job.consumers.size) {
+          this.pending.splice(this.pending.indexOf(job), 1);
+          if (job.key) this.shared.delete(job.key);
+        }
+      };
+      job.consumers.add(consumer);
+      signal?.addEventListener("abort", consumer.abort, { once: true });
+    });
+    this.drain();
+    return result;
+  }
+  drain() {
+    while (this.active < this.limit && this.pending.length) {
+      const job = this.pending.shift();
+      job.started = true;
+      this.active++;
+      Promise.resolve()
+        .then(job.task)
+        .then(
+          (value) => this.finish(job, null, value),
+          (error) => this.finish(job, error),
+        );
+    }
+  }
+  finish(job, error, value) {
+    this.active--;
+    if (job.key) this.shared.delete(job.key);
+    for (const consumer of job.consumers) {
+      consumer.signal?.removeEventListener("abort", consumer.abort);
+      if (error) consumer.reject(error);
+      else consumer.resolve(value);
+    }
+    this.drain();
+  }
+}
+
 if (typeof document !== "undefined") initialize();
 
 function initialize() {
@@ -88,7 +154,8 @@ function initialize() {
     imageRevision = new Revision(),
     listingRevision = new Revision();
   const playRevision = new Revision();
-  let playbackAbort, imageAbort, animationFrame, filmstripURL;
+  let playbackAbort, imageAbort, selectionAbort, animationFrame, filmstripURL;
+  const network = new RequestQueue();
   const canvas = $("picture"),
     context = canvas.getContext("2d", { willReadFrequently: true });
 
@@ -102,8 +169,25 @@ function initialize() {
     $("notice").textContent = text;
     $("notice").hidden = !text;
   }
+  async function bufferedFetch(path, options = {}) {
+    const { signal, ...transport } = options;
+    const key = !transport.method || transport.method === "GET" ? path : null;
+    const value = await network.run(
+      key,
+      async () => {
+        const response = await fetch(path, transport);
+        const bytes = await response.arrayBuffer();
+        return { bytes, status: response.status, headers: response.headers };
+      },
+      signal,
+    );
+    return new Response(value.bytes, {
+      status: value.status,
+      headers: value.headers,
+    });
+  }
   async function request(path, options) {
-    const response = await fetch(path, options);
+    const response = await bufferedFetch(path, options);
     const value = await response.json();
     if (!response.ok)
       throw new Error(value.error || `Request failed (${response.status})`);
@@ -149,29 +233,40 @@ function initialize() {
     );
   }
   function renderSources() {
-    $("sources").replaceChildren();
-    for (const source of state.catalog.sources.clips) {
-      const button = element("button");
-      button.setAttribute("aria-pressed", String(source.id === state.source));
-      const image = element("img");
-      image.src = `/api/runs/${source.id}-global32-bayer/poster`;
-      image.alt = "";
-      button.append(
-        image,
-        element("span", source.id === "cafe" ? "Café / 08" : "Restaurant / 04"),
-      );
-      button.addEventListener("click", () => {
-        if (source.id === state.source) return;
-        state.source = source.id;
-        $("source-option").value = source.id;
-        const candidate = state.runs.find(
-          (run) =>
-            run.options.source === source.id && run.status === "completed",
+    // Poster nodes are immutable within a loaded catalog. Rebuilding them on
+    // every selection causes duplicate no-store image transfers outside fetch.
+    if (!$("sources").children.length)
+      for (const source of state.catalog.sources.clips) {
+        const button = element("button");
+        button.dataset.source = source.id;
+        button.setAttribute("aria-pressed", String(source.id === state.source));
+        const image = element("img");
+        image.src = `/api/runs/${source.id}-global32-bayer/poster`;
+        image.alt = "";
+        button.append(
+          image,
+          element(
+            "span",
+            source.id === "cafe" ? "Café / 08" : "Restaurant / 04",
+          ),
         );
-        if (candidate) selectRun(candidate.id);
-      });
-      $("sources").append(button);
-    }
+        button.addEventListener("click", () => {
+          if (source.id === state.source) return;
+          state.source = source.id;
+          $("source-option").value = source.id;
+          const candidate = state.runs.find(
+            (run) =>
+              run.options.source === source.id && run.status === "completed",
+          );
+          if (candidate) selectRun(candidate.id);
+        });
+        $("sources").append(button);
+      }
+    for (const button of $("sources").children)
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.source === state.source),
+      );
     const source = sourceRecord();
     $("source-facts").textContent =
       `${source.frame_count} frames · 24 fps · ${source.source_duration_seconds.toFixed(3)} s · complete lighting preview`;
@@ -248,6 +343,9 @@ function initialize() {
   }
   async function selectRun(id) {
     pause();
+    selectionAbort?.abort();
+    imageAbort?.abort();
+    selectionAbort = new AbortController();
     state.sequence = null;
     const ticket = selection.next();
     imageRevision.next();
@@ -294,7 +392,9 @@ function initialize() {
         );
         return;
       }
-      const report = await request(`/api/runs/${id}/report`);
+      const report = await request(`/api/runs/${id}/report`, {
+        signal: selectionAbort.signal,
+      });
       if (!selection.current(ticket)) return;
       state.report = report;
       state.source = report.options.source;
@@ -334,7 +434,10 @@ function initialize() {
     const count = state.report.frames.length;
     let url;
     try {
-      const blob = await imageResource(`/api/runs/${run}/filmstrip`);
+      const signal = selectionAbort.signal;
+      const blob = await imageResource(`/api/runs/${run}/filmstrip`, (path) =>
+        bufferedFetch(path, { signal }),
+      );
       const bitmap = await createImageBitmap(blob);
       const valid = bitmap.width === 1920 && bitmap.height === 268;
       bitmap.close();
@@ -383,7 +486,7 @@ function initialize() {
     renderFrame();
   }
   async function bitmap(mode, run, index, signal) {
-    const response = await fetch(
+    const response = await bufferedFetch(
       `/api/runs/${run}/frame/${index}?mode=${mode}`,
       { signal },
     );
@@ -474,7 +577,7 @@ function initialize() {
     try {
       if (!state.sequence || state.sequence.run !== run) {
         const load = async (mode) => {
-          const response = await fetch(
+          const response = await bufferedFetch(
             `/api/runs/${run}/sequence?mode=${mode}`,
             { signal: playbackAbort.signal },
           );

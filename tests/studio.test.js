@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import {
   Revision,
+  RequestQueue,
   imageResource,
   latest,
   scheduledFrame,
@@ -203,6 +204,9 @@ test("actual pending-selection handler clears old chart descriptions and frame c
     $: node,
     selection: new Revision(),
     imageRevision: new Revision(),
+    selectionAbort: undefined,
+    imageAbort: undefined,
+    AbortController,
     filmstripURL: null,
     pause() {},
     closeBitmaps() {},
@@ -227,4 +231,146 @@ test("actual pending-selection handler clears old chart descriptions and frame c
   for (const name of ["frame", "previous", "next", "play"])
     assert.equal(node(name).disabled, true);
   assert.equal(node("timecode").textContent, "—");
+});
+
+test("rapid supersession drains active work and only dispatches the latest queued frame", async () => {
+  const queue = new RequestQueue(2, 4);
+  const started = [],
+    releases = [];
+  let active = 0,
+    maximum = 0;
+  const work = (id) => async () => {
+    started.push(id);
+    maximum = Math.max(maximum, ++active);
+    await new Promise((resolve) => releases.push(resolve));
+    active--;
+    return id;
+  };
+  const first = new AbortController(),
+    second = new AbortController();
+  const a = queue
+    .run("frame0-output", work("old-output"), first.signal)
+    .catch((e) => e.name);
+  const b = queue
+    .run("frame0-source", work("old-source"), second.signal)
+    .catch((e) => e.name);
+  await Promise.resolve();
+  first.abort();
+  second.abort();
+  const obsolete = [];
+  for (let index = 1; index < 100; index++) {
+    const abort = new AbortController();
+    obsolete.push(
+      queue
+        .run(`frame${index}`, work(index), abort.signal)
+        .catch((e) => e.name),
+    );
+    abort.abort();
+  }
+  const final = queue.run("frame100", work("latest"));
+  assert.equal(queue.active, 2, "logical abort must not free server capacity");
+  assert.equal(queue.pending.length, 1);
+  assert.deepEqual(started, ["old-output", "old-source"]);
+  releases.shift()();
+  releases.shift()();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(started, ["old-output", "old-source", "latest"]);
+  releases.shift()();
+  assert.equal(await final, "latest");
+  assert.equal(await a, "AbortError");
+  assert.equal(await b, "AbortError");
+  assert.ok(
+    (await Promise.all(obsolete)).every((value) => value === "AbortError"),
+  );
+  assert.equal(maximum, 2);
+  assert.equal(queue.active, 0);
+});
+
+test("duplicate loads share one transfer, detach independently and keep a bounded backlog", async () => {
+  const queue = new RequestQueue(1, 1);
+  let release,
+    calls = 0;
+  const abort = new AbortController();
+  const task = async () => {
+    calls++;
+    return new Promise((resolve) => {
+      release = resolve;
+    });
+  };
+  const a = queue.run("same", task, abort.signal).catch((e) => e.name);
+  const b = queue.run("same", task);
+  const pending = queue.run("next", async () => "next");
+  await assert.rejects(
+    queue.run("overflow", async () => "bad"),
+    /queue is full/,
+  );
+  abort.abort();
+  release("bytes");
+  assert.equal(await a, "AbortError");
+  assert.equal(await b, "bytes");
+  assert.equal(await pending, "next");
+  assert.equal(calls, 1);
+  assert.equal(queue.shared.size, 0);
+  await assert.rejects(
+    queue.run("error", async () => {
+      throw new Error("native failure");
+    }),
+    /native failure/,
+  );
+  assert.equal(await queue.run("after", async () => "recovered"), "recovered");
+});
+
+test("actual source renderer reuses poster nodes across selections", () => {
+  const source = readFileSync(
+    new URL("../studio/app.js", import.meta.url),
+    "utf8",
+  );
+  const beginning = source.indexOf("  function renderSources()");
+  const end = source.indexOf("  function renderRuns()", beginning);
+  const nodes = new Map(),
+    images = [];
+  const element = (tag) => {
+    const node = {
+      children: [],
+      dataset: {},
+      attributes: {},
+      append(...children) {
+        this.children.push(...children);
+      },
+      setAttribute(k, v) {
+        this.attributes[k] = v;
+      },
+      addEventListener() {},
+    };
+    if (tag === "img") images.push(node);
+    return node;
+  };
+  const $ = (id) => {
+    if (!nodes.has(id)) nodes.set(id, element("div"));
+    return nodes.get(id);
+  };
+  const clips = ["restaurant", "cafe"].map((id) => ({
+    id,
+    frame_count: 164,
+    source_duration_seconds: 6.8,
+  }));
+  const state = { catalog: { sources: { clips } }, source: "restaurant" };
+  const context = {
+    state,
+    $,
+    element,
+    sourceRecord: () => clips.find((s) => s.id === state.source),
+  };
+  vm.runInNewContext(
+    source.slice(beginning, end) + "\nrenderSources();",
+    context,
+  );
+  state.source = "cafe";
+  vm.runInNewContext("renderSources();", context);
+  assert.equal(images.length, 2);
+  assert.equal($("sources").children.length, 2);
+  assert.deepEqual(
+    $("sources").children.map((n) => n.attributes["aria-pressed"]),
+    ["false", "true"],
+  );
 });

@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import re
+import threading
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from .engine import Engine
@@ -36,9 +37,14 @@ def strict_object(raw):
 class Server(ThreadingHTTPServer):
     daemon_threads = True
     request_queue_size = 8
+    admission_timeout = 10
 
     def __init__(self, address, engine):
         self.engine = engine
+        # Navigation can abandon an old document while its decoder still runs.
+        # Keep four executing requests, with four bounded waiting handlers. This
+        # is not an increase in active decoding capacity or an unbounded wait.
+        self.waiters = threading.BoundedSemaphore(4)
         super().__init__(address, Handler)
 
 
@@ -117,9 +123,17 @@ class Handler(BaseHTTPRequestHandler):
         self.dispatch(True)
 
     def dispatch(self, mutate):
-        if not self.server.engine.requests.acquire(blocking=False):
+        acquired = self.server.engine.requests.acquire(blocking=False)
+        if not acquired and self.server.waiters.acquire(blocking=False):
+            try:
+                acquired = self.server.engine.requests.acquire(
+                    timeout=self.server.admission_timeout
+                )
+            finally:
+                self.server.waiters.release()
+        if not acquired:
             return self.send(
-                json_bytes({"error": "Four requests are already being processed"}),
+                json_bytes({"error": "Bounded request admission is full or timed out"}),
                 status=429,
             )
         try:
@@ -254,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
             )
         except (ValueError, UnicodeError, KeyError) as error:
             self.send(json_bytes({"error": str(error)}), status=400)
-        except (BrokenPipeError, ConnectionResetError, TimeoutError):
+        except (ConnectionError, TimeoutError):
             self.close_connection = True
         except Exception:
             self.send(

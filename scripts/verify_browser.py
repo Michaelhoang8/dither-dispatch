@@ -48,6 +48,7 @@ def wait_for_decoded_output(page, run_id, frame, expected_sha):
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     checks = []
+    network = []
     with tempfile.TemporaryDirectory(prefix="dither-browser-") as temporary:
         process = subprocess.Popen(
             [
@@ -79,6 +80,31 @@ def main():
                     record_video_size={"width": 1440, "height": 1000},
                 )
                 page = context.new_page()
+                # Retain request identity even if a later assertion fails. A
+                # console-only resource error does not identify the offending URL.
+                context.on(
+                    "response",
+                    lambda response: network.append(
+                        {
+                            "event": "response",
+                            "url": response.url,
+                            "status": response.status,
+                            "method": response.request.method,
+                            "resource_type": response.request.resource_type,
+                        }
+                    ),
+                )
+                context.on(
+                    "requestfailed",
+                    lambda request: network.append(
+                        {
+                            "event": "requestfailed",
+                            "url": request.url,
+                            "method": request.method,
+                            "failure": request.failure,
+                        }
+                    ),
+                )
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on(
@@ -101,6 +127,23 @@ def main():
                 )
                 checks.append(
                     "Actual retained source, frame and both local fonts loaded"
+                )
+                # Exercise replacement faster than native frame generation;
+                # latest-only rendering must not create a network admission burst.
+                page.evaluate("""() => {
+                    const frame = document.querySelector('#frame');
+                    for (let i = 1; i <= 60; i++) {
+                        frame.value = String(i);
+                        frame.dispatchEvent(new Event('input', {bubbles:true}));
+                    }
+                }""")
+                expect(page.locator("#pixel")).to_contain_text("Frame 60 ·")
+                expect(page.locator("#frame-export")).to_have_attribute(
+                    "href",
+                    "/api/runs/restaurant-global32-bayer/frame/60?mode=output&download=1",
+                )
+                checks.append(
+                    "Sixty rapid scrub inputs settle on the last frame without stale output or HTTP errors"
                 )
                 page.locator("#frame").fill("59")
                 expect(page.locator("#pixel")).to_contain_text("Frame 59")
@@ -239,7 +282,13 @@ def main():
                 checks.append(
                     "Preserved still-image lab renders with dark custom-font styling"
                 )
-                assert not errors, errors
+                assert not errors, {
+                    "console": errors,
+                    "failed_responses": [
+                        r for r in network if r.get("status", 0) >= 400
+                    ],
+                }
+                assert not [r for r in network if r.get("status", 0) >= 400], network
                 checks.append("No unexpected browser JavaScript or console errors")
                 context.close()
                 browser.close()
@@ -257,6 +306,9 @@ def main():
                 )
                 print(json.dumps(result, indent=2))
         finally:
+            (OUTPUT / "network.json").write_text(
+                json.dumps(network, indent=2) + "\n", encoding="utf-8", newline="\n"
+            )
             process.terminate()
             try:
                 process.wait(timeout=20)

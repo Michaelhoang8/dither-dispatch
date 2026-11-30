@@ -1,16 +1,19 @@
 """Actual loopback HTTP requests against an isolated ledger; no preview mutation."""
 
 from http.client import HTTPConnection
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import tempfile
 import threading
+import time
 import unittest
 
 from studio.engine import Engine
 from studio.media import sha
 from studio.pipeline import DEFAULTS
 from studio.server import Server
+from unittest.mock import patch
 
 
 class WorkbenchHTTPTests(unittest.TestCase):
@@ -163,6 +166,70 @@ class WorkbenchHTTPTests(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertEqual(sha(raw), expected)
             self.assertEqual(len(raw), 164 * 320 * 134 * 3)
+
+    def test_navigation_waits_for_abandoned_handlers_without_increasing_active_limit(
+        self,
+    ):
+        entered = threading.Barrier(5)
+        release = threading.Event()
+        original = self.engine.artifact
+
+        def slow_artifact(*args):
+            entered.wait(timeout=5)
+            if not release.wait(timeout=5):
+                raise AssertionError("Test did not release abandoned requests")
+            return original(*args)
+
+        # Closing a browser connection does not interrupt its decoder. Four
+        # real HTTP handlers remain active, then new-document resources wait.
+        with patch.object(self.engine, "artifact", side_effect=slow_artifact):
+            connections = []
+            try:
+                for _ in range(4):
+                    connection = HTTPConnection(*self.server.server_address, timeout=5)
+                    connection.request(
+                        "GET", "/api/runs/restaurant-global32-bayer/poster"
+                    )
+                    connections.append(connection)
+                entered.wait(timeout=5)
+                for connection in connections:
+                    connection.close()
+                with ThreadPoolExecutor(max_workers=3) as pool:
+                    new_page = [
+                        pool.submit(self.call, "GET", path)
+                        for path in ("/", "/studio/app.js", "/api/catalog")
+                    ]
+                    time.sleep(0.05)
+                    self.assertTrue(all(not future.done() for future in new_page))
+                    self.assertFalse(self.engine.requests.acquire(blocking=False))
+                    release.set()
+                    self.assertEqual(
+                        [future.result()[0] for future in new_page], [200, 200, 200]
+                    )
+            finally:
+                release.set()
+                for connection in connections:
+                    connection.close()
+
+    def test_request_admission_backlog_and_timeout_remain_bounded(self):
+        # Capacity is still four active handlers. An explicitly full waiting
+        # budget rejects immediately; a free waiting slot has a finite deadline.
+        for _ in range(4):
+            self.assertTrue(self.engine.requests.acquire(blocking=False))
+            self.assertTrue(self.server.waiters.acquire(blocking=False))
+        try:
+            self.assertEqual(self.call("GET", "/api/catalog")[0], 429)
+            self.server.waiters.release()
+            self.server.admission_timeout = 0.05
+            started = time.monotonic()
+            self.assertEqual(self.call("GET", "/api/catalog")[0], 429)
+            self.assertGreaterEqual(time.monotonic() - started, 0.04)
+            self.assertTrue(self.server.waiters.acquire(blocking=False))
+        finally:
+            for _ in range(4):
+                self.engine.requests.release()
+                self.server.waiters.release()
+        self.assertEqual(self.call("GET", "/api/catalog")[0], 200)
 
 
 if __name__ == "__main__":

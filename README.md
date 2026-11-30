@@ -56,6 +56,8 @@ npm run check
 
 Local verification passed **36 Python tests and 16 Node tests**, including preserved legacy tests, actual HTTP downloads/sequence bytes, concurrent admission/idempotency, cancellation/publication races, implementation drift, six rehashed corruption mutations, and stale async UI results. [Validation record](evidence/local-validation.json). A separate [numerical source review](evidence/numerical-review.json) documents its narrower, source-only scope. Hosted browser automation is authored separately; execution and recordings are reported only after an actual run.
 
+A subsequent request-admission fix passed **38 Python tests and 19 Node tests**, including rapid selection replacement and real HTTP connections abandoned during decoding. It bounds active transfers, discards obsolete queued frames, and retains request-level diagnostics in hosted checks. [Follow-up evidence and attribution limits](evidence/request-admission-review.json).
+
 ## Running application evidence
 
 The [browser session](evidence/browser-session.json) records actual playback, frame inspection, a newly submitted Café encode, cancellation and mobile/legacy checks. These are screenshots of the running application. Their [manifest](docs/screenshots/manifest.json) records decoded dimensions and exact hashes; the session distinguishes captures before and after two UI-only corrections.
