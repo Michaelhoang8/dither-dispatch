@@ -91,3 +91,7 @@ There is no live streaming, CDN, CEF, GStreamer, DRM, adaptive-bitrate delivery,
 [Architecture and math](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Provenance and licenses](docs/PROVENANCE.md) · [Interview walkthrough](docs/INTERVIEW.md) · [Preserved still-image scope](docs/LEGACY.md)
 
 Original code is [MIT](LICENSE). Footage and derived media retain [CC BY 4.0](sources/CC-BY-4.0.txt). Anybody and Commissioner retain their bundled SIL Open Font License notices. FFmpeg is installed through a pinned third-party package and retains its own license; no native executable is committed.
+
+## Hosted execution and recording
+
+The first hosted run passed Linux Python 3.11/3.13, Windows Python 3.13 and Chromium. [Retained results and capture limitations](docs/CI.md) include the three independently rechecked native media sets. [Watch the actual 14.68-second workflow](evidence/ci/actual-browser-evidence/ci-browser/workflow.mp4).

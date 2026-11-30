@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "application_imports": false,
+  "scope": "Independently decoded source references using the documented FFmpeg transform, Pillow GIF compositing/delays/disposal, every stored frame/aggregate metric and source/artifact identity. Does not independently implement FFmpeg's scaling or palette quantizer, or claim human perceptual quality.",
+  "ffmpeg": "ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers",
+  "runs": [
+    {
+      "id": "restaurant-global32-bayer",
+      "frames": 164,
+      "decoded_rgb_bytes": 21096960,
+      "output_sha256": "70251b97c166f1c1ec14401f704a6dcb75f889d435375a3b27071114065cb6ff",
+      "rgb_mse": 103.69606388787768,
+      "pillow_composition_reconciled": true,
+      "all_per_frame_metrics_and_delays_reconciled": true,
+      "pixel_68_160_67": {
+        "reference": [
+          244,
+          87,
+          137
+        ],
+        "output": [
+          239,
+          103,
+          125
+        ]
+      }
+    },
+    {
+      "id": "restaurant-global32-none",
+      "frames": 164,
+      "decoded_rgb_bytes": 21096960,
+      "output_sha256": "b2570b71e732afd194cfb2b9b1cacfb48f60bbb024b9297c68a3b6cb3bb0e620",
+      "rgb_mse": 99.81602903925494,
+      "pillow_composition_reconciled": true,
+      "all_per_frame_metrics_and_delays_reconciled": true,
+      "pixel_68_160_67": {
+        "reference": [
+          244,
+          87,
+          137
+        ],
+        "output": [
+          239,
+          103,
+          125
+        ]
+      }
+    },
+    {
+      "id": "restaurant-frame32-bayer",
+      "frames": 164,
+      "decoded_rgb_bytes": 21096960,
+      "output_sha256": "7aee25bde737cbf059d1ae73606e21c629fd02f9e7bef0915c8f87e98bfea535",
+      "rgb_mse": 57.34776470164422,
+      "pillow_composition_reconciled": true,
+      "all_per_frame_metrics_and_delays_reconciled": true,
+      "pixel_68_160_67": {
+        "reference": [
+          244,
+          87,
+          137
+        ],
+        "output": [
+          242,
+          100,
+          133
+        ]
+      }
+    },
+    {
+      "id": "restaurant-global64-sierra",
+      "frames": 164,
+      "decoded_rgb_bytes": 21096960,
+      "output_sha256": "8b1efcda60ce01ce6608be75a861c869d73f588c1ec74e07a02c7284bd1f7426",
+      "rgb_mse": 95.37336474070197,
+      "pillow_composition_reconciled": true,
+      "all_per_frame_metrics_and_delays_reconciled": true,
+      "pixel_68_160_67": {
+        "reference": [
+          244,
+          87,
+          137
+        ],
+        "output": [
+          239,
+          79,
+          97
+        ]
+      }
+    },
+    {
+      "id": "cafe-global32-bayer",
+      "frames": 151,
+      "decoded_rgb_bytes": 19424640,
+      "output_sha256": "79a2dd105ca576144c3ed780a055a2623f8d26e27ff9bdeb7a98e16631ce602f",
+      "rgb_mse": 91.38264317897269,
+      "pillow_composition_reconciled": true,
+      "all_per_frame_metrics_and_delays_reconciled": true,
+      "pixel_68_160_67": {
+        "reference": [
+          179,
+          107,
+          138
+        ],
+        "output": [
+          141,
+          125,
+          155
+        ]
+      }
+    },
+    {
+      "id": "cafe-frame32-none",
+      "frames": 151,
+      "decoded_rgb_bytes": 19424640,
+      "output_sha256": "cbe534ded64ce377eb1b451314448868ffe09fae6755d58d33f2dc886f7fef16",
+      "rgb_mse": 111.99795270337057,
+      "pillow_composition_reconciled": true,
+      "all_per_frame_metrics_and_delays_reconciled": true,
+      "pixel_68_160_67": {
+        "reference": [
+          179,
+          107,
+          138
+        ],
+        "output": [
+          141,
+          123,
+          160
+        ]
+      }
+    }
+  ],
+  "frames_checked": 958
+}

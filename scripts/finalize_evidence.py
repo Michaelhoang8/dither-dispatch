@@ -85,6 +85,7 @@ def main():
         raw = path.read_bytes()
         binary = (
             path.suffix.lower() in {".png", ".jpg", ".gif", ".mp4", ".webm", ".ttf"}
+            or name.startswith("evidence/ci/")
             or name.endswith("OFL.txt")
             or name == "sources/CC-BY-4.0.txt"
         )

@@ -7,8 +7,8 @@
   "files": [
     {
       "file": ".gitattributes",
-      "bytes": 172,
-      "sha256": "9b55a35e06e0bfb6541db3738fef237b7aa02c81b1cd8fb9647053ab4b4f1bc1",
+      "bytes": 205,
+      "sha256": "52671ad55dacbf777e8c23487c53f80c584b15176c63ccc510341c9897c9225a",
       "encoding": "UTF-8 text normalized to LF"
     },
     {
@@ -31,8 +31,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 8358,
-      "sha256": "9ead47e3bda5f1450b174a6ddd92a529f08d759778f0d59d3756c7aa6e738874",
+      "bytes": 8699,
+      "sha256": "a599e1a352ea04b0686409e03ec4a9a8b5088b645e204ce0ea61c8ae81b7091f",
       "encoding": "UTF-8 text normalized to LF"
     },
     {
@@ -51,6 +51,12 @@
       "file": "docs/ARCHITECTURE.md",
       "bytes": 4717,
       "sha256": "6e97f4cffccb9b265dc80141315c7f6dcb41b4aab6a60256f517d51465a18288",
+      "encoding": "UTF-8 text normalized to LF"
+    },
+    {
+      "file": "docs/CI.md",
+      "bytes": 2431,
+      "sha256": "f90095d20c156ec8eb93301fe8500e0db8062fd68a01e52069745bda8843550b",
       "encoding": "UTF-8 text normalized to LF"
     },
     {
@@ -208,6 +214,582 @@
       "bytes": 1804,
       "sha256": "af9f0cacc7dcd0e7402134d216389c8758d14e3616a7085e4821ed86b7fe3c4f",
       "encoding": "UTF-8 text normalized to LF"
+    },
+    {
+      "file": "evidence/ci/actual-browser-evidence/ci-browser/actual-encode.png",
+      "bytes": 162157,
+      "sha256": "2244e4fc0987248d37c376e739e33b0dbd43e4eda304ea063280ee09ef7924ac",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/actual-browser-evidence/ci-browser/animation.gif",
+      "bytes": 1460623,
+      "sha256": "70251b97c166f1c1ec14401f704a6dcb75f889d435375a3b27071114065cb6ff",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/actual-browser-evidence/ci-browser/frame.png",
+      "bytes": 20481,
+      "sha256": "33a3ca224cc3b03cd6c4448716a3ad5a526acc682e6d895946137380fa25cf40",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/actual-browser-evidence/ci-browser/mobile.png",
+      "bytes": 81417,
+      "sha256": "4e27e98fac3b40f966d2df70f6a58dba7584715dd8293540941f7547fabbd421",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/actual-browser-evidence/ci-browser/overview.png",
+      "bytes": 213327,
+      "sha256": "1c65cfc1021975a278b52e70ce747d74ead0e46c3966219526ce699fcf5aa0de",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/actual-browser-evidence/ci-browser/report.json",
+      "bytes": 186300,
+      "sha256": "66acf1c84dc2737e158620829f60e21f22082404fc242c6f2b25c56e7d5323a8",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/actual-browser-evidence/ci-browser/video/483878186230b074edcf76a8f31e388a.webm",
+      "bytes": 1312817,
+      "sha256": "1861560bcc0caf37e3f52a83e63bfd1e75554302bdb39966405ac844fdf421fc",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/actual-browser-evidence/ci-browser/workflow.json",
+      "bytes": 1683,
+      "sha256": "2c1028994731bf7789f2ef252a881e45e01c7578f342921ae565a28babf4a7f2",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/actual-browser-evidence/ci-browser/workflow.mp4",
+      "bytes": 931882,
+      "sha256": "30d2e73ff8b492bef28ce606dd4161a0fceaf2f776e33660c5f9dff529b37dfb",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/actual-browser-evidence/source-probe-verification.json",
+      "bytes": 1295,
+      "sha256": "5b2884a88610e6e123ca1744c6445a1376cee834d2bdfaccd5ce3712d15a1ab6",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11-rechecked.json",
+      "bytes": 3677,
+      "sha256": "c7c4f793ea5dec38737f8d1a74e612eb934432935ece42d9ba30fc36799515b8",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/catalog.json",
+      "bytes": 1804,
+      "sha256": "f674e757b301cdb818dfdbfb7270472cd966f500ae079d2c6ff37ed97cc8cbb9",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/independent-reconciliation.json",
+      "bytes": 3672,
+      "sha256": "936e0100a2075038693d94822102410de6f8eb8593a60bd3e2d9e92efbaf78eb",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/owner-loss.json",
+      "bytes": 964,
+      "sha256": "f411220cdd500603d843bcf989262ec94dd2b5b24bf87828da0242dff5194da6",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/cafe-frame32-none/animation.gif",
+      "bytes": 1633300,
+      "sha256": "cbe534ded64ce377eb1b451314448868ffe09fae6755d58d33f2dc886f7fef16",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/cafe-frame32-none/filmstrip.png",
+      "bytes": 280980,
+      "sha256": "219760e2fcec08c0fe994122616c02e0c8a17b14896f2f5f1ca2301a5f6c4185",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/cafe-frame32-none/poster.png",
+      "bytes": 2128,
+      "sha256": "54f3e352f6a09f3f783a47602af608967cb06720dbdd9b99dfb550a21f117081",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/cafe-frame32-none/report.json",
+      "bytes": 442953,
+      "sha256": "8b06545fbe6b0ec60b5277b00e2359b1a7804d6c4f1306224bde91898f860915",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/cafe-global32-bayer/animation.gif",
+      "bytes": 876941,
+      "sha256": "79a2dd105ca576144c3ed780a055a2623f8d26e27ff9bdeb7a98e16631ce602f",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/cafe-global32-bayer/filmstrip.png",
+      "bytes": 262012,
+      "sha256": "aeec3b6906074804626becaf3cc1c7e66c9e065c9a18dfb0aad6b01bb7937974",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/cafe-global32-bayer/poster.png",
+      "bytes": 1886,
+      "sha256": "699a3783503bf17a8bf922c67682c58091662bdcd717140badd0e0585bedacbf",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/cafe-global32-bayer/report.json",
+      "bytes": 172865,
+      "sha256": "a601095601d8d029977b34d5f53e22d158256cfb115b670389653367f9d33170",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-frame32-bayer/animation.gif",
+      "bytes": 1766146,
+      "sha256": "7aee25bde737cbf059d1ae73606e21c629fd02f9e7bef0915c8f87e98bfea535",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-frame32-bayer/filmstrip.png",
+      "bytes": 251857,
+      "sha256": "784c555aef87037b7d027b0355528692bd4e27e0ec1ef13e2dababc037cb6065",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-frame32-bayer/poster.png",
+      "bytes": 19591,
+      "sha256": "b871302b2fd8a142ca000eca35d9b52b5a681f13ca056a09840ba478b11e4634",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-frame32-bayer/report.json",
+      "bytes": 479156,
+      "sha256": "4e45cc625da0d96443db35f9bbd347f9a7243abf1da3df9cc293be0f3d9e5aef",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global32-bayer/animation.gif",
+      "bytes": 1460623,
+      "sha256": "70251b97c166f1c1ec14401f704a6dcb75f889d435375a3b27071114065cb6ff",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global32-bayer/filmstrip.png",
+      "bytes": 180600,
+      "sha256": "ab3857bd6e9d602731e3e01fd505901b0c61d8cba16ce463e206fa448ea70c7e",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global32-bayer/poster.png",
+      "bytes": 13603,
+      "sha256": "eeb02febbba158888d51da2aa99f67a361fe93345759008c5cab954724810ed2",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global32-bayer/report.json",
+      "bytes": 186309,
+      "sha256": "9075a9ddd372160863936ac325c1b6d9c0ac3d296629d77a85dfd61ce834aef4",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global32-none/animation.gif",
+      "bytes": 1238193,
+      "sha256": "b2570b71e732afd194cfb2b9b1cacfb48f60bbb024b9297c68a3b6cb3bb0e620",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global32-none/filmstrip.png",
+      "bytes": 140132,
+      "sha256": "039d177a5d524bdb4c6058386afad10efa92297e3735f8eacd69bd23a2b3fe8b",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global32-none/poster.png",
+      "bytes": 10012,
+      "sha256": "c4ef911f07f55709da994f8f6f2049db3ce29917318d48bee3abc038770980db",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global32-none/report.json",
+      "bytes": 186205,
+      "sha256": "fc1c9846d3c91bcfde3acea7d773ddc8195fc5c87c9fc26e36c612779f2cea25",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global64-sierra/animation.gif",
+      "bytes": 2845748,
+      "sha256": "8b1efcda60ce01ce6608be75a861c869d73f588c1ec74e07a02c7284bd1f7426",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global64-sierra/filmstrip.png",
+      "bytes": 372585,
+      "sha256": "28a214bf6ca068a8930d1aa3af8874eb3f7a977ec95b7100a694015ad5832125",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global64-sierra/poster.png",
+      "bytes": 26113,
+      "sha256": "67339d6d3e412baf3186d16632f17125cd0eccfec7c70ab628b2f88366814852",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.11/runs/restaurant-global64-sierra/report.json",
+      "bytes": 186552,
+      "sha256": "3aeec508bdbe944f831cc0d94fd05c33d7de125c555c1e9b26d72730576d6d0a",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13-rechecked.json",
+      "bytes": 3677,
+      "sha256": "c7c4f793ea5dec38737f8d1a74e612eb934432935ece42d9ba30fc36799515b8",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/catalog.json",
+      "bytes": 1804,
+      "sha256": "a4837f753d4ec7ecd52bbf5386f613ef5b81accc9f8e0f7233d62bbc50124625",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/independent-reconciliation.json",
+      "bytes": 3672,
+      "sha256": "936e0100a2075038693d94822102410de6f8eb8593a60bd3e2d9e92efbaf78eb",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/owner-loss.json",
+      "bytes": 963,
+      "sha256": "de46ec555e1ad5fb4e98a394720de92655bf3ba91e5112bf375e9858cef467ae",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/cafe-frame32-none/animation.gif",
+      "bytes": 1633300,
+      "sha256": "cbe534ded64ce377eb1b451314448868ffe09fae6755d58d33f2dc886f7fef16",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/cafe-frame32-none/filmstrip.png",
+      "bytes": 280980,
+      "sha256": "219760e2fcec08c0fe994122616c02e0c8a17b14896f2f5f1ca2301a5f6c4185",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/cafe-frame32-none/poster.png",
+      "bytes": 2128,
+      "sha256": "54f3e352f6a09f3f783a47602af608967cb06720dbdd9b99dfb550a21f117081",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/cafe-frame32-none/report.json",
+      "bytes": 442953,
+      "sha256": "e32889f2ddb7b5ab58ed43fa0f0f7bef75dd3bbef1899fe10b3a36055c73e8d7",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/cafe-global32-bayer/animation.gif",
+      "bytes": 876941,
+      "sha256": "79a2dd105ca576144c3ed780a055a2623f8d26e27ff9bdeb7a98e16631ce602f",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/cafe-global32-bayer/filmstrip.png",
+      "bytes": 262012,
+      "sha256": "aeec3b6906074804626becaf3cc1c7e66c9e065c9a18dfb0aad6b01bb7937974",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/cafe-global32-bayer/poster.png",
+      "bytes": 1886,
+      "sha256": "699a3783503bf17a8bf922c67682c58091662bdcd717140badd0e0585bedacbf",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/cafe-global32-bayer/report.json",
+      "bytes": 172865,
+      "sha256": "83ba6387ebe3c99be86dbaecffc37074d280656463f34190e104cd4e553b6f0a",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-frame32-bayer/animation.gif",
+      "bytes": 1766146,
+      "sha256": "7aee25bde737cbf059d1ae73606e21c629fd02f9e7bef0915c8f87e98bfea535",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-frame32-bayer/filmstrip.png",
+      "bytes": 251857,
+      "sha256": "784c555aef87037b7d027b0355528692bd4e27e0ec1ef13e2dababc037cb6065",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-frame32-bayer/poster.png",
+      "bytes": 19591,
+      "sha256": "b871302b2fd8a142ca000eca35d9b52b5a681f13ca056a09840ba478b11e4634",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-frame32-bayer/report.json",
+      "bytes": 479156,
+      "sha256": "11b071a4219877747aef43c5a0a98b8ff0c759f95b98aa9351013e3c6cd1849a",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global32-bayer/animation.gif",
+      "bytes": 1460623,
+      "sha256": "70251b97c166f1c1ec14401f704a6dcb75f889d435375a3b27071114065cb6ff",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global32-bayer/filmstrip.png",
+      "bytes": 180600,
+      "sha256": "ab3857bd6e9d602731e3e01fd505901b0c61d8cba16ce463e206fa448ea70c7e",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global32-bayer/poster.png",
+      "bytes": 13603,
+      "sha256": "eeb02febbba158888d51da2aa99f67a361fe93345759008c5cab954724810ed2",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global32-bayer/report.json",
+      "bytes": 186310,
+      "sha256": "54f5b039e9e9ec7a2536c0a5f4816a495a7264c7c37c5b6a69565348d2512cf1",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global32-none/animation.gif",
+      "bytes": 1238193,
+      "sha256": "b2570b71e732afd194cfb2b9b1cacfb48f60bbb024b9297c68a3b6cb3bb0e620",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global32-none/filmstrip.png",
+      "bytes": 140132,
+      "sha256": "039d177a5d524bdb4c6058386afad10efa92297e3735f8eacd69bd23a2b3fe8b",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global32-none/poster.png",
+      "bytes": 10012,
+      "sha256": "c4ef911f07f55709da994f8f6f2049db3ce29917318d48bee3abc038770980db",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global32-none/report.json",
+      "bytes": 186202,
+      "sha256": "401b7e85e3110572d61a47166412dffedc38cd762bf60d180d899d5801110a82",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global64-sierra/animation.gif",
+      "bytes": 2845748,
+      "sha256": "8b1efcda60ce01ce6608be75a861c869d73f588c1ec74e07a02c7284bd1f7426",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global64-sierra/filmstrip.png",
+      "bytes": 372585,
+      "sha256": "28a214bf6ca068a8930d1aa3af8874eb3f7a977ec95b7100a694015ad5832125",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global64-sierra/poster.png",
+      "bytes": 26113,
+      "sha256": "67339d6d3e412baf3186d16632f17125cd0eccfec7c70ab628b2f88366814852",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-ubuntu-24.04-3.13/runs/restaurant-global64-sierra/report.json",
+      "bytes": 186552,
+      "sha256": "def61c7875ce2c03e3fb11ac8250bcdb542c5594d1f73a4967f0b94d4f0e9c78",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13-rechecked.json",
+      "bytes": 3677,
+      "sha256": "c7c4f793ea5dec38737f8d1a74e612eb934432935ece42d9ba30fc36799515b8",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/catalog.json",
+      "bytes": 1804,
+      "sha256": "310a7a4f4063d48c377b2e50af3fb812813ec397cf27ea3f23525defae982d95",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/independent-reconciliation.json",
+      "bytes": 3677,
+      "sha256": "c7c4f793ea5dec38737f8d1a74e612eb934432935ece42d9ba30fc36799515b8",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/owner-loss.json",
+      "bytes": 963,
+      "sha256": "bdf0b42bb07cb6b8a66c1ce5bf7784804e62a7b82f8ef5f11a7bbd19d02160f5",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/cafe-frame32-none/animation.gif",
+      "bytes": 1633300,
+      "sha256": "cbe534ded64ce377eb1b451314448868ffe09fae6755d58d33f2dc886f7fef16",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/cafe-frame32-none/filmstrip.png",
+      "bytes": 275931,
+      "sha256": "45c38c1fdc38aa9bdcb368855ca7c35bb0b594c809efa3e3a9eb3295f55ed61c",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/cafe-frame32-none/poster.png",
+      "bytes": 2108,
+      "sha256": "9f8f263b7779d72ed699f313e411e5df17994e961800bce3e43cf8677426bd34",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/cafe-frame32-none/report.json",
+      "bytes": 442983,
+      "sha256": "472ac18b93eaf66dcb98477da369f4ee6f9e7d3d6512c7c60af82a283b9507d6",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/cafe-global32-bayer/animation.gif",
+      "bytes": 876941,
+      "sha256": "79a2dd105ca576144c3ed780a055a2623f8d26e27ff9bdeb7a98e16631ce602f",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/cafe-global32-bayer/filmstrip.png",
+      "bytes": 252564,
+      "sha256": "7b2c933f3a2b05c33b1af397b63a2a386f8a5a277b0bbbb59e83f5e92097faf7",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/cafe-global32-bayer/poster.png",
+      "bytes": 2108,
+      "sha256": "6782dbbf2af8645decf88c9dfe64d5c3f894a4dd5b8782bf4622d295fe839139",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/cafe-global32-bayer/report.json",
+      "bytes": 172893,
+      "sha256": "0b25aec09471f62a631c26a81135f63c640169a39e661e6f382a22e00293ef4d",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-frame32-bayer/animation.gif",
+      "bytes": 1766146,
+      "sha256": "7aee25bde737cbf059d1ae73606e21c629fd02f9e7bef0915c8f87e98bfea535",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-frame32-bayer/filmstrip.png",
+      "bytes": 246702,
+      "sha256": "fa34e70ffed878df861612f028a934d604f21e22704b8f80eeb66690c9a60f1a",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-frame32-bayer/poster.png",
+      "bytes": 19085,
+      "sha256": "4206e0bd3034c2dcc081fdbcb58e2c823c68503dbd6e55c4ce68e1ac0f91a8a5",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-frame32-bayer/report.json",
+      "bytes": 479184,
+      "sha256": "023243c80c75ffef1ce729b9ae2dd6978b4f2ff4cb5671f38246e4469fa4542d",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global32-bayer/animation.gif",
+      "bytes": 1460623,
+      "sha256": "70251b97c166f1c1ec14401f704a6dcb75f889d435375a3b27071114065cb6ff",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global32-bayer/filmstrip.png",
+      "bytes": 174179,
+      "sha256": "50cf1623a83d139f062bd5d57cc1077efcca02792ec3b4d54a655952243d2cd3",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global32-bayer/poster.png",
+      "bytes": 13124,
+      "sha256": "eed63b4b7060e3381f22c5f22b7a37e8083813a9e8e7189d1eed417905af08e8",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global32-bayer/report.json",
+      "bytes": 186338,
+      "sha256": "f9217959e3f52f1fe030c64b46e16f0e170742d9d6dbad1fb242ff77d0b3efe2",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global32-none/animation.gif",
+      "bytes": 1238193,
+      "sha256": "b2570b71e732afd194cfb2b9b1cacfb48f60bbb024b9297c68a3b6cb3bb0e620",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global32-none/filmstrip.png",
+      "bytes": 135574,
+      "sha256": "01d9a1396e151edbe77185dbe671a85a6816e00be8fcfedd80b312c61d9af677",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global32-none/poster.png",
+      "bytes": 9677,
+      "sha256": "c248600c5217128e059334bc1caef0eb01d0b7e9a0ac5cef75310898ec75ee20",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global32-none/report.json",
+      "bytes": 186229,
+      "sha256": "da9527510ca362f4ee2b7ef244400fb08868aa4fc4029e5cb1f69e627d4f68ef",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global64-sierra/animation.gif",
+      "bytes": 2845748,
+      "sha256": "8b1efcda60ce01ce6608be75a861c869d73f588c1ec74e07a02c7284bd1f7426",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global64-sierra/filmstrip.png",
+      "bytes": 362313,
+      "sha256": "4ffe2ebc184399a4767561279c05f42c9f67473d03ec9c2a2884c687d7bac677",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global64-sierra/poster.png",
+      "bytes": 25329,
+      "sha256": "85b35f511b707740ea9e1f11d011b989397f504a08b5a02654c10d12f50c7439",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/native-evidence-windows-latest-3.13/runs/restaurant-global64-sierra/report.json",
+      "bytes": 186580,
+      "sha256": "c197f9848aa33d35d325470ba839aba983eabbcc21ba6155704369ccd580e86d",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/retention.json",
+      "bytes": 21576,
+      "sha256": "95d5ceb7512c8709606c52f3b880607d46f8ad17968f2c1844e9486cc59acf31",
+      "encoding": "exact bytes"
+    },
+    {
+      "file": "evidence/ci/run.json",
+      "bytes": 18365,
+      "sha256": "a17244c4156a077efe112cc5e21622637f20e58a723cde3ac45d420d1e61b3d7",
+      "encoding": "exact bytes"
     },
     {
       "file": "evidence/independent-reconciliation.json",
@@ -415,8 +997,8 @@
     },
     {
       "file": "scripts/finalize_evidence.py",
-      "bytes": 4429,
-      "sha256": "640b86b559e39c13100ce190e1a4eaf274b019251591b8e63508aebaaca70a0c",
+      "bytes": 4476,
+      "sha256": "568b55ed3f7721f0a960a971903a614b38db9a46193d1fc7db03a88724a009ce",
       "encoding": "UTF-8 text normalized to LF"
     },
     {
@@ -439,8 +1021,8 @@
     },
     {
       "file": "scripts/verify_browser.py",
-      "bytes": 11073,
-      "sha256": "b888124e57284a930ade47bc77967d58382a813d612edcb99a8237fa9f735bb5",
+      "bytes": 13128,
+      "sha256": "64a9837fdccb14fef54ff28a31f77ef737edb366358c8257897cf612ece010ef",
       "encoding": "UTF-8 text normalized to LF"
     },
     {

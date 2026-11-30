@@ -7,3 +7,4 @@
 *.ttf -text
 sources/CC-BY-4.0.txt -text -whitespace
 studio/fonts/*OFL.txt -text -whitespace
+evidence/ci/** -text -whitespace

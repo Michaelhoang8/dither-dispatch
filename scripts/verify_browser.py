@@ -14,6 +14,36 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "evidence/ci-browser"
 
 
+def wait_for_decoded_output(page, run_id, frame, expected_sha):
+    """A completed report can arrive before its asynchronous frame pixels."""
+    page.locator('[data-mode="output"]').click()
+    expect(page.locator("#pixel")).to_contain_text(f"Frame {frame} ·")
+    expect(page.locator("#frame-export")).to_have_attribute("aria-disabled", "false")
+    expect(page.locator("#frame-export")).to_have_attribute(
+        "href", f"/api/runs/{run_id}/frame/{frame}?mode=output&download=1"
+    )
+    page.wait_for_function(
+        """async expected => {
+          const canvas = document.querySelector('#picture');
+          const rgba = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+          if (canvas.width !== 320 || canvas.height !== 134) return false;
+          const rgb = new Uint8Array(canvas.width * canvas.height * 3);
+          for (let i = 0, j = 0; i < rgba.length; i += 4) {
+            if (rgba[i + 3] !== 255) return false;
+            rgb[j++] = rgba[i]; rgb[j++] = rgba[i + 1]; rgb[j++] = rgba[i + 2];
+          }
+          const hash = await crypto.subtle.digest('SHA-256', rgb);
+          return [...new Uint8Array(hash)].map(v => v.toString(16).padStart(2, '0')).join('') === expected;
+        }""",
+        arg=expected_sha,
+        timeout=30000,
+    )
+    expect(page.locator("#filmstrip")).to_have_attribute("data-ready", "true")
+    page.wait_for_function(
+        "() => { const images=[...document.querySelectorAll('#filmstrip img')]; return images.length===12 && images.every(image=>image.naturalWidth===1920 && image.naturalHeight===268); }"
+    )
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     checks = []
@@ -158,9 +188,12 @@ def main():
                     status["status"] == "completed"
                     and status["events"][-1]["phase"] == "completed"
                 )
+                wait_for_decoded_output(
+                    page, current, 0, actual["frames"][0]["rgb_sha256"]
+                )
                 page.screenshot(path=str(OUTPUT / "actual-encode.png"))
                 checks.append(
-                    "Actual form submitted immutable settings; native encode/verification completed with audit events"
+                    "Actual form submitted immutable settings; native verification completed, selected output canvas RGB exactly matches frame 0 digest, PNG export is enabled and all 12 thumbnails decoded before capture"
                 )
                 page.reload()
                 expect(page.locator("#pixel")).to_contain_text("Frame 0")
@@ -173,6 +206,12 @@ def main():
                 page.reload()
                 page.evaluate("document.fonts.ready")
                 expect(page.locator("#pixel")).to_contain_text("Frame 0")
+                wait_for_decoded_output(
+                    page,
+                    "restaurant-global32-bayer",
+                    0,
+                    report["frames"][0]["rgb_sha256"],
+                )
                 geometry = page.evaluate("""() => {
                   const root=document.documentElement, main=document.querySelector('main').getBoundingClientRect();
                   const visible=[...document.querySelectorAll('.masthead,main,.editing-room,.picture-column,.viewer,.inspector')].map(n=>({name:n.className||n.tagName,left:n.getBoundingClientRect().left,right:n.getBoundingClientRect().right}));
