@@ -1,0 +1,509 @@
+{
+  "run_id": 46334553797,
+  "url": "https://github.com/Michaelhoang8/dither-dispatch/actions/runs/46334553797",
+  "head_sha": "c17aee9d26963ffbabb84ad0436a38a7abbe9006",
+  "jobs": [
+    {
+      "id": 141571778233,
+      "name": "ubuntu-24.04 / Python 3.11",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46334553797,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m pip install -r requirements-lock.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python scripts/acquire_sources.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python scripts/qualify.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python scripts/reconcile.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run python scripts/verify_lifecycle.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run node --test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run npm run check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    },
+    {
+      "id": 141571778513,
+      "name": "windows-latest / Python 3.13",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46334553797,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m pip install -r requirements-lock.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python scripts/acquire_sources.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python scripts/qualify.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python scripts/reconcile.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run python scripts/verify_lifecycle.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run node --test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run npm run check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    },
+    {
+      "id": 141571778598,
+      "name": "ubuntu-24.04 / Python 3.13",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46334553797,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m pip install -r requirements-lock.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python scripts/acquire_sources.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python scripts/qualify.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python scripts/reconcile.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run python scripts/verify_lifecycle.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run node --test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run npm run check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    },
+    {
+      "id": 141571778623,
+      "name": "Actual browser and media exports",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46334553797,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -r requirements-lock.txt playwright==1.58.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y ffmpeg",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python scripts/probe_sources.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python scripts/qualify.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run python scripts/verify_browser.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15339337755,
+      "name": "actual-browser-evidence",
+      "size_in_bytes": 3216692,
+      "url": "https://api.github.com/repos/Michaelhoang8/dither-dispatch/actions/artifacts/15339337755",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/dither-dispatch/actions/artifacts/15339337755/zip",
+      "expired": false,
+      "created_at": "2026-11-30T01:24:54Z",
+      "expires_at": "2026-12-14T01:24:54Z",
+      "updated_at": "2026-11-30T01:24:54Z",
+      "digest": "sha256:5e9490b9054dfbe3a681f6d8d9c861774bd63547cde1fd19439103daecc3f316",
+      "workflow_run": {
+        "id": 46334553797,
+        "repository_id": 1456672950,
+        "head_repository_id": 1456672950,
+        "head_branch": "main",
+        "head_sha": "c17aee9d26963ffbabb84ad0436a38a7abbe9006"
+      }
+    },
+    {
+      "id": 15339213072,
+      "name": "native-evidence-ubuntu-24.04-3.13",
+      "size_in_bytes": 11555533,
+      "url": "https://api.github.com/repos/Michaelhoang8/dither-dispatch/actions/artifacts/15339213072",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/dither-dispatch/actions/artifacts/15339213072/zip",
+      "expired": false,
+      "created_at": "2026-11-30T01:24:41Z",
+      "expires_at": "2026-12-14T01:24:40Z",
+      "updated_at": "2026-11-30T01:24:41Z",
+      "digest": "sha256:a5d0c27fe32665d7c0eccedf6fa14bbb99affb8ac10efe50fdd67f87edae617b",
+      "workflow_run": {
+        "id": 46334553797,
+        "repository_id": 1456672950,
+        "head_repository_id": 1456672950,
+        "head_branch": "main",
+        "head_sha": "c17aee9d26963ffbabb84ad0436a38a7abbe9006"
+      }
+    },
+    {
+      "id": 15339053182,
+      "name": "native-evidence-ubuntu-24.04-3.11",
+      "size_in_bytes": 11555555,
+      "url": "https://api.github.com/repos/Michaelhoang8/dither-dispatch/actions/artifacts/15339053182",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/dither-dispatch/actions/artifacts/15339053182/zip",
+      "expired": false,
+      "created_at": "2026-11-30T01:25:02Z",
+      "expires_at": "2026-12-14T01:25:01Z",
+      "updated_at": "2026-11-30T01:25:02Z",
+      "digest": "sha256:03d4dd22063ea9e470130177a383e08457f897a591bbfb554fe28b747fc3e541",
+      "workflow_run": {
+        "id": 46334553797,
+        "repository_id": 1456672950,
+        "head_repository_id": 1456672950,
+        "head_branch": "main",
+        "head_sha": "c17aee9d26963ffbabb84ad0436a38a7abbe9006"
+      }
+    },
+    {
+      "id": 15338823867,
+      "name": "native-evidence-windows-latest-3.13",
+      "size_in_bytes": 11513187,
+      "url": "https://api.github.com/repos/Michaelhoang8/dither-dispatch/actions/artifacts/15338823867",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/dither-dispatch/actions/artifacts/15338823867/zip",
+      "expired": false,
+      "created_at": "2026-11-30T01:25:13Z",
+      "expires_at": "2026-12-14T01:25:10Z",
+      "updated_at": "2026-11-30T01:25:13Z",
+      "digest": "sha256:b35b7842c8975424b1695a4be462d4272d494fe953b3f67ce08276027356b5e1",
+      "workflow_run": {
+        "id": 46334553797,
+        "repository_id": 1456672950,
+        "head_repository_id": 1456672950,
+        "head_branch": "main",
+        "head_sha": "c17aee9d26963ffbabb84ad0436a38a7abbe9006"
+      }
+    }
+  ]
+}

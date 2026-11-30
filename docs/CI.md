@@ -25,3 +25,15 @@ The initial run's `actual-encode.png` was captured after report availability but
 [Play the corrected 14.72-second workflow](../evidence/ci/followup-46331522246/actual-browser-evidence/ci-browser/workflow.mp4) · [Original WebM](../evidence/ci/followup-46331522246/actual-browser-evidence/ci-browser/video/3f1709c6a4e0f7e1d82dcf34dc735eec.webm) · [Transcode details](../evidence/ci/followup-46331522246/actual-browser-evidence/ci-browser/recording.json)
 
 ![Actual submitted encode after matching output pixels and decoded filmstrip are ready](../evidence/ci/followup-46331522246/actual-browser-evidence/ci-browser/actual-encode.png)
+
+## Request-admission follow-up
+
+[Run 46334553797](https://github.com/Michaelhoang8/dither-dispatch/actions/runs/46334553797) passed all four jobs at commit `c17aee9d26963ffbabb84ad0436a38a7abbe9006`: Linux Python 3.11 and 3.13, Windows Python 3.13, and hosted Chromium. The [run metadata](../evidence/ci/request-admission-46334553797/run.json) and [ten original browser-artifact files](../evidence/ci/request-admission-46334553797/retention.json) are retained without replacing earlier evidence.
+
+The updated workflow exercised 60 rapid scrubs, playback followed by explicit scrubbing, actual native encoding and media downloads, reload persistence, mobile layout and the preserved still-image lab. Its [network record](../evidence/ci/request-admission-46334553797/actual-browser-evidence/ci-browser/network.json) contains 82 recorded responses with no HTTP errors or failed requests; [workflow assertions](../evidence/ci/request-admission-46334553797/actual-browser-evidence/ci-browser/workflow.json) report no unexpected console errors. The downloaded GIF's 164 composited frames and delays, selected frame-37 PNG and source binding were [independently rechecked](../evidence/ci/request-admission-46334553797/browser-download-rechecked.json).
+
+[Play the 15.48-second follow-up](../evidence/ci/request-admission-46334553797/actual-browser-evidence/ci-browser/workflow.mp4) · [Original WebM](../evidence/ci/request-admission-46334553797/actual-browser-evidence/ci-browser/video/f7893125de471017da0781565a2c956f.webm) · [Recording dimensions, hashes and format conversion](../evidence/ci/request-admission-46334553797/actual-browser-evidence/ci-browser/recording.json)
+
+Both recording formats are 1440 × 1000 and 15.48 seconds. The MP4 is a format conversion of the original hosted recording, not staged development footage. A separate [actual local CUA check](../evidence/ci/request-admission-46334553797/local-browser-followup.json) verified rapid scrubbing, reload during playback and clip switching.
+
+The [request-admission review](../evidence/request-admission-review.json) distinguishes the concrete fixes and observed checks from the earlier HTTP 429: that older console message did not retain the failing URL, so the follow-up does not claim to have uniquely identified the historical request. Encoding method identities, publisher inputs and earlier recordings remain unchanged.

@@ -1,0 +1,41 @@
+{
+  "schema": "root-runtime-followup/v1",
+  "observed_utc": "2026-11-30T01:24:43.865725+00:00",
+  "commit": "c17aee9d26963ffbabb84ad0436a38a7abbe9006",
+  "method": "Actual application controlled through CUA, not a mocked page",
+  "checks": [
+    "20 rapid slider replacements from frame3 through153 settled on actual decoded frame153 and its export URL",
+    "Clicked Play then immediately reloaded; page returned to decoded frame0",
+    "Changed to Cafe, selected frame68, opened wipe; both source posters decoded and inspector reflected Cafe global32 Bayer",
+    "No warning or error logs before clip switch; no page horizontal overflow (1265/1265)"
+  ],
+  "observation": {
+    "frame": 68,
+    "reference_rgb": [
+      179,
+      107,
+      138
+    ],
+    "output_rgb": [
+      141,
+      125,
+      155
+    ],
+    "delta": [
+      -38,
+      18,
+      17
+    ],
+    "export": "/api/runs/cafe-global32-bayer/frame/68?mode=output&download=1"
+  },
+  "screenshot": {
+    "file": "dither-request-followup.jpg",
+    "bytes": 103835,
+    "sha256": "a573808d5c26bbe71ea1defbe2ad4dc576fb8f98b620867c0169b1f60dc93ba9"
+  },
+  "limits": [
+    "This local check does not establish the identity of the historical429 resource.",
+    "Full-page screenshot failed; viewport screenshot succeeded.",
+    "Existing prior encoding reports and source bytes are unchanged."
+  ]
+}

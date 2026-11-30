@@ -1,0 +1,39 @@
+{
+  "method": "Unedited hosted Chromium recording, H264 format conversion only; same dimensions and duration",
+  "original": {
+    "file": "video/f7893125de471017da0781565a2c956f.webm",
+    "bytes": 1418606,
+    "sha256": "69bc66a1815bf99cf3ab53729c6c19ffe2ab9d33b8c9b54fda099d20a0542ef8",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "width": 1440,
+          "height": 1000
+        }
+      ],
+      "format": {
+        "duration": "15.480000"
+      }
+    }
+  },
+  "mp4": {
+    "file": "workflow.mp4",
+    "bytes": 1022582,
+    "sha256": "747536170e8fb479be0473f3cb76d022fdc4d4ba79c2fbe07418402754e4c2a6",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1440,
+          "height": 1000
+        }
+      ],
+      "format": {
+        "duration": "15.480000"
+      }
+    }
+  }
+}

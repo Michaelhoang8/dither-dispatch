@@ -40,7 +40,7 @@
     "syntax": "npm run check passed",
     "python_lint": "ruff check for changed Python files passed"
   },
-  "hosted_status": "New hosted rapid60-scrub plus full media workflow authored; execution remains pending parent publication.",
+  "hosted_status": "Run 46334553797 passed all four jobs at c17aee9d26963ffbabb84ad0436a38a7abbe9006: Linux Python 3.11/3.13, Windows Python 3.13 and actual hosted Chromium. The 60-scrub/media workflow retained 82 network records with no HTTP errors or failed requests; native browser downloads were independently rechecked across 164 GIF frames. Original artifact bytes and 15.48-second WebM/MP4 are retained under evidence/ci/request-admission-46334553797.",
   "media_scope": "No changes to encoding implementation identity, source bytes, reports, screenshots, retained native outputs or earlier hosted recording.",
   "files": [
     {
@@ -79,5 +79,13 @@
       "sha256": "2bd3fc71dcc008c1341340e626a19845fd1702d405756939fe5a7ff31439e914",
       "encoding": "UTF-8 text normalized to LF"
     }
-  ]
+  ],
+  "hosted_evidence": {
+    "run": "evidence/ci/request-admission-46334553797/run.json",
+    "retention": "evidence/ci/request-admission-46334553797/retention.json",
+    "recording": "evidence/ci/request-admission-46334553797/actual-browser-evidence/ci-browser/recording.json",
+    "independent_media_check": "evidence/ci/request-admission-46334553797/browser-download-rechecked.json",
+    "local_cua": "evidence/ci/request-admission-46334553797/local-browser-followup.json",
+    "source_bindings": "All six original review file bindings rechecked unchanged; no application code changed for this documentation update."
+  }
 }
