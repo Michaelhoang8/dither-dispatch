@@ -1021,8 +1021,8 @@
     },
     {
       "file": "scripts/verify_browser.py",
-      "bytes": 13128,
-      "sha256": "64a9837fdccb14fef54ff28a31f77ef737edb366358c8257897cf612ece010ef",
+      "bytes": 13172,
+      "sha256": "0029621139e5042c44bdb489d09603107e9d596378c60a311ab2657a0ff6150b",
       "encoding": "UTF-8 text normalized to LF"
     },
     {

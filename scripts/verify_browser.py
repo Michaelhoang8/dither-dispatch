@@ -16,6 +16,7 @@ OUTPUT = ROOT / "evidence/ci-browser"
 
 def wait_for_decoded_output(page, run_id, frame, expected_sha):
     """A completed report can arrive before its asynchronous frame pixels."""
+    page.locator("#frame").fill(str(frame))
     page.locator('[data-mode="output"]').click()
     expect(page.locator("#pixel")).to_contain_text(f"Frame {frame} ·")
     expect(page.locator("#frame-export")).to_have_attribute("aria-disabled", "false")
