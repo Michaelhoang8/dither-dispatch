@@ -86,11 +86,9 @@ A separate Restaurant 256-color encode was cancelled during validation. Its seve
 
 ## Job mapping and limits
 
-The rebuild maps to FFmpeg/media-processing, video-quality troubleshooting and documentation responsibilities in Xsolla's Canadian **Video Streaming Engineer** posting. Its official Lever API was verified; it is an **experienced stretch reference**, not a junior eligibility claim. [Primary role and restricted scope](docs/job-source.json).
-
 There is no live streaming, CDN, CEF, GStreamer, DRM, adaptive-bitrate delivery, production authentication, or claimed Rust/C++ implementation. Native codec work is FFmpeg's; the authored pipeline, validation, ledger and service are Python, with a JavaScript browser instrument.
 
-[Architecture and math](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Provenance and licenses](docs/PROVENANCE.md) · [Interview walkthrough](docs/INTERVIEW.md) · [Preserved still-image scope](docs/LEGACY.md)
+[Architecture and math](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Provenance and licenses](docs/PROVENANCE.md) · [Preserved still-image scope](docs/LEGACY.md)
 
 Original code is [MIT](LICENSE). Footage and derived media retain [CC BY 4.0](sources/CC-BY-4.0.txt). Anybody and Commissioner retain their bundled SIL Open Font License notices. FFmpeg is installed through a pinned third-party package and retains its own license; no native executable is committed.
 

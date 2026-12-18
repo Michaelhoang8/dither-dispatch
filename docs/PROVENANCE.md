@@ -34,5 +34,3 @@ The [actual browser session](../evidence/browser-session.json) began on 2026-11-
 Nine final JPEGs were captured through the parent browser-control session. The completed-output views were recaptured after a filmstrip-loading correction; cancellation and mobile were captured after a subsequent empty-state description correction. Both changes affect presentation only. The method digest and all completed media remain unchanged. The exact final interface hashes are recorded for identification, without asserting that earlier captures executed the later empty-state handler. No local browser recording is claimed; hosted recording remains pending an actual CI run.
 
 ## Role
-
-Xsolla's Video Streaming Engineer posting was verified through the official Lever API on 2026-11-29; it reports creation on 2026-01-20. The [job record](job-source.json) binds response hash, Canadian location, experienced scope and narrow project mapping. It demonstrates FFmpeg processing, quality/container investigation and reproducible documentation, without claiming streaming, CEF, GStreamer or every job requirement.
