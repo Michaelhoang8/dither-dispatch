@@ -32,5 +32,3 @@ The owner-loss drill uses an explicitly authored slow black fixture solely to ob
 The [actual browser session](../evidence/browser-session.json) began on 2026-11-30 at 00:17:14 UTC. Its Café encode and three native downloads were reconciled against source bytes, all 151 composited frames and the read-only local ledger. A second Restaurant encode was actually cancelled during validation; a separate verifier checked the seven audit events, absent stage, denied exports and a post-cancellation process snapshot. These checks are distinct from the controlled owner-loss drill.
 
 Nine final JPEGs were captured through the parent browser-control session. The completed-output views were recaptured after a filmstrip-loading correction; cancellation and mobile were captured after a subsequent empty-state description correction. Both changes affect presentation only. The method digest and all completed media remain unchanged. The exact final interface hashes are recorded for identification, without asserting that earlier captures executed the later empty-state handler. No local browser recording is claimed; hosted recording remains pending an actual CI run.
-
-## Role

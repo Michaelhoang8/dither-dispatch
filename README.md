@@ -84,7 +84,7 @@ A separate Restaurant 256-color encode was cancelled during validation. Its seve
 
 ![Preserved still-image diffusion workflow](docs/screenshots/legacy.jpg)
 
-## Job mapping and limits
+## Limits
 
 There is no live streaming, CDN, CEF, GStreamer, DRM, adaptive-bitrate delivery, production authentication, or claimed Rust/C++ implementation. Native codec work is FFmpeg's; the authored pipeline, validation, ledger and service are Python, with a JavaScript browser instrument.
 
