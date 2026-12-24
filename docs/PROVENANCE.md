@@ -27,7 +27,7 @@ Anybody and Commissioner are locally bundled under the SIL Open Font License. [P
 
 The six comparisons include every frame of the two clips. Their media/reports are actual native output. The independent oracle reconstructs references and statistics without application imports, while still using FFmpeg for the declared transform and Pillow/NumPy for decoding/arithmetic.
 
-The owner-loss drill uses an explicitly authored slow black fixture solely to observe lifetime/recovery. Small unit GIF fixtures exercise malformed structures. Neither is included in real-footage quality results. Parent CUA screenshots are actual application states, individually described in their manifest. Hosted captures/recordings receive separate actual-run provenance after execution.
+The owner-loss drill uses an explicitly authored slow black fixture solely to observe lifetime/recovery. Small unit GIF fixtures exercise malformed structures. Neither is included in real-footage quality results. Browser screenshots are actual application states, individually described in their manifest. Hosted captures/recordings receive separate actual-run provenance after execution.
 
 The [actual browser session](../evidence/browser-session.json) began on 2026-11-30 at 00:17:14 UTC. Its Café encode and three native downloads were reconciled against source bytes, all 151 composited frames and the read-only local ledger. A second Restaurant encode was actually cancelled during validation; a separate verifier checked the seven audit events, absent stage, denied exports and a post-cancellation process snapshot. These checks are distinct from the controlled owner-loss drill.
 

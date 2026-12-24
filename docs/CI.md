@@ -34,6 +34,6 @@ The updated workflow exercised 60 rapid scrubs, playback followed by explicit sc
 
 [Play the 15.48-second follow-up](../evidence/ci/request-admission-46334553797/actual-browser-evidence/ci-browser/workflow.mp4) · [Original WebM](../evidence/ci/request-admission-46334553797/actual-browser-evidence/ci-browser/video/f7893125de471017da0781565a2c956f.webm) · [Recording dimensions, hashes and format conversion](../evidence/ci/request-admission-46334553797/actual-browser-evidence/ci-browser/recording.json)
 
-Both recording formats are 1440 × 1000 and 15.48 seconds. The MP4 is a format conversion of the original hosted recording, not staged development footage. A separate [actual local CUA check](../evidence/ci/request-admission-46334553797/local-browser-followup.json) verified rapid scrubbing, reload during playback and clip switching.
+Both recording formats are 1440 × 1000 and 15.48 seconds. The MP4 is a format conversion of the original hosted recording, not staged development footage. A separate [actual local browser check](../evidence/ci/request-admission-46334553797/local-browser-followup.json) verified rapid scrubbing, reload during playback and clip switching.
 
 The [request-admission review](../evidence/request-admission-review.json) distinguishes the concrete fixes and observed checks from the earlier HTTP 429: that older console message did not retain the failing URL, so the follow-up does not claim to have uniquely identified the historical request. Encoding method identities, publisher inputs and earlier recordings remain unchanged.

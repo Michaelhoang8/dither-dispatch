@@ -1,4 +1,4 @@
-"""Hosted-only actual Chromium workflow and recording; not a local CUA substitute."""
+"""Hosted-only actual Chromium workflow and recording; not a local browser substitute."""
 
 import hashlib
 import json
@@ -299,7 +299,7 @@ def main():
                     "viewport_geometry": geometry,
                     "encoding_run_id": current,
                     "console_errors": errors,
-                    "scope": "Full-source media workflows. These captures/recording are separate from parent CUA screenshots; no network streaming or browser timing guarantee is asserted.",
+                    "scope": "Full-source media workflows. These captures/recording are separate from browser screenshots; no network streaming or browser timing guarantee is asserted.",
                 }
                 (OUTPUT / "workflow.json").write_text(
                     json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n"

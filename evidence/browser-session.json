@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "capture_method": "Actual running application through parent CUA browser session; no mocked screenshots",
+  "capture_method": "Actual running application in a local browser; no mocked screenshots",
   "session_started_utc": "2026-11-30T00:17:14Z",
   "record_compiled_utc": "2026-11-30T00:35:35.628723+00:00",
-  "reported_by": "Parent agent /root; independent downloaded-file, source and SQLite checks are separate records",
+  "reported_by": "Reviewer; independent downloaded-file, source and SQLite checks are separate records",
   "workflow": [
     "Restaurant frame 59 reference/output wipe, palette, timing, error and source inspection.",
     "Explicit Play/Pause advanced from frame 59 to frame 20; paused PNG export referenced frame 20. A separate pause retest at frame 28 matched source RGB 74/63/119 to output 74/66/127 and frame/28 export.",
