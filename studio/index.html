@@ -3,48 +3,47 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Dither Dispatch — Palette animation</title>
+    <title>Not many colours</title>
     <link rel="stylesheet" href="/studio/style.css" />
   </head>
   <body>
     <header class="masthead">
-      <a class="wordmark" href="/"
-        >Dither<br />Dispatch<span class="mark" aria-hidden="true">▦</span></a
-      >
-      <div class="project-label">
-        PALETTE ANIMATION<br /><span>Blender Studio / Coffee Run</span>
-      </div>
+      <h1>Not many colours</h1>
+      <p>
+        A GIF can only use a handful of colours at a time. Here’s a real film
+        made with 32 of them. See what it costs, one frame at a time.
+      </p>
       <nav>
-        <a href="/legacy">Still-image lab</a
-        ><button id="settings-open">Encode settings</button>
+        <a href="/stitch">Stitch it</a><a href="/legacy">Just one picture</a>
       </nav>
     </header>
     <main>
-      <section class="source-strip" aria-label="Source clips">
+      <section class="source-strip" aria-label="Pick a film">
         <div id="sources"></div>
         <p id="source-facts"></p>
         <a
           href="https://studio.blender.org/projects/coffee-run/pages/licensing/"
           target="_blank"
           rel="noreferrer"
-          >CC BY 4.0 · Blender Foundation</a
+          >Film: Blender Foundation, CC BY 4.0</a
         >
       </section>
       <div id="notice" role="status" hidden></div>
       <section class="editing-room">
         <div class="picture-column">
           <div class="viewer-toolbar">
-            <div class="mode-controls" role="group" aria-label="Frame display">
-              <button data-mode="output" aria-pressed="true">Output</button
+            <div class="mode-controls" role="group" aria-label="What to show">
+              <button data-mode="output" aria-pressed="true">
+                With few colours</button
               ><button data-mode="source" aria-pressed="false">
-                Reference
+                The real thing
               </button>
-              <button data-mode="wipe" aria-pressed="false">Wipe</button
+              <button data-mode="wipe" aria-pressed="false">
+                Slide between</button
               ><button data-mode="difference" aria-pressed="false">
-                Difference ×4
+                What’s wrong, 4 times over
               </button>
             </div>
-            <span id="dimension-label">320 × 134 RGB</span>
           </div>
           <div class="viewer" id="viewer">
             <canvas
@@ -52,73 +51,65 @@
               width="320"
               height="134"
               tabindex="0"
-              aria-label="Selected decoded frame; click to inspect a pixel"
+              aria-label="The frame you picked. Press on it to compare one dot"
             ></canvas>
             <div class="frame-stamp">
               <span id="frame-source">—</span><span id="frame-clock">—</span>
             </div>
           </div>
           <label class="wipe-control" id="wipe-control" hidden
-            >Wipe position<input
-              id="wipe"
-              type="range"
-              min="0"
-              max="100"
-              value="50"
+            >Slide<input id="wipe" type="range" min="0" max="100" value="50"
           /></label>
           <div class="playback">
             <button id="play" aria-pressed="false">Play</button
             ><label
-              >Schedule<select id="play-clock">
-                <option value="gif">GIF delays</option>
-                <option value="source">Source 24 fps</option>
+              >Speed<select id="play-clock">
+                <option value="gif">How the GIF plays</option>
+                <option value="source">How the film plays</option>
               </select></label
-            ><output id="playback-status">Paused · no autoplay</output>
+            ><output id="playback-status">Paused</output>
           </div>
           <div class="transport">
             <button id="previous" aria-label="Previous frame">‹</button
-            ><output id="timecode">00:00:00:00</output
+            ><output id="timecode"></output
             ><button id="next" aria-label="Next frame">›</button>
             <label class="scrubber"
-              ><span class="sr-only">Source frame</span
+              ><span class="sr-only">Frame</span
               ><input
                 id="frame"
                 type="range"
                 min="0"
                 max="163"
                 value="0" /></label
-            ><output id="frame-position">1 / 164</output>
+            ><output id="frame-position"></output>
           </div>
           <div
             id="filmstrip"
             class="filmstrip"
-            aria-label="Frame thumbnails"
+            aria-label="Jump to a frame"
           ></div>
           <div class="pixel-line">
-            <span>PIXEL INSPECTOR</span
-            ><output id="pixel"
-              >Click the image to inspect reference and output RGB
-              values.</output
-            >
+            <b>One dot</b
+            ><output id="pixel">Press the picture to compare one dot.</output>
           </div>
           <section class="run-section">
             <div class="section-heading">
-              <h2>Encodes</h2>
+              <h2>Ways of squeezing it</h2>
               <span id="run-count"></span
-              ><button id="new-run">New encode</button>
+              ><button id="new-run">Try another</button>
             </div>
             <div id="runs" class="run-list"></div>
           </section>
         </div>
         <aside class="inspector">
           <div class="section-heading">
-            <h2>Inspect</h2>
+            <h2>Look closer</h2>
             <span id="verification">—</span>
           </div>
           <div
             class="inspector-tabs"
             role="tablist"
-            aria-label="Inspection view"
+            aria-label="What to look at"
           >
             <button
               id="tab-palette"
@@ -127,7 +118,7 @@
               aria-controls="panel-palette"
               data-tab="palette"
             >
-              Palette
+              Colours
             </button>
             <button
               id="tab-timing"
@@ -145,7 +136,7 @@
               aria-controls="panel-quality"
               data-tab="quality"
             >
-              Error
+              Mistakes
             </button>
           </div>
           <section
@@ -153,13 +144,13 @@
             role="tabpanel"
             aria-labelledby="tab-palette"
           >
-            <p class="small-heading" id="palette-label">Active color table</p>
+            <p class="small-heading" id="palette-label">
+              The colours in this frame
+            </p>
             <div id="palette-grid"></div>
             <dl id="palette-details"></dl>
             <p class="note">
-              The budget includes one reserved transparent entry. A table may
-              contain unused or repeated slots; visible colors are counted after
-              composition.
+              One slot is kept for see-through, so 32 really means 31.
             </p>
           </section>
           <section
@@ -168,18 +159,17 @@
             aria-labelledby="tab-timing"
             hidden
           >
-            <p class="small-heading">24 fps → centiseconds</p>
+            <p class="small-heading">How far out of step it gets</p>
             <svg
               id="timing"
               viewBox="0 0 280 130"
               role="img"
-              aria-label="Frame boundary timing error"
+              aria-label="How far each frame is out of step"
             ></svg>
             <dl id="timing-details"></dl>
             <p class="note">
-              Container delays are measured. Preview scheduling uses the
-              selected nominal clock; browser refresh can skip frames and is not
-              an accuracy guarantee. Frame numbers start at zero.
+              Film runs at 24 frames a second. A GIF can only count in
+              hundredths, so it has to take turns between 4 and 5 to keep up.
             </p>
           </section>
           <section
@@ -188,30 +178,29 @@
             aria-labelledby="tab-quality"
             hidden
           >
-            <p class="small-heading">Encoded-RGB error by frame</p>
+            <p class="small-heading">How wrong each frame is</p>
             <svg
               id="error-chart"
               viewBox="0 0 280 130"
               role="img"
-              aria-label="Mean squared RGB error by frame"
+              aria-label="How wrong each frame is"
             ></svg>
             <dl id="quality-details"></dl>
             <p class="note">
-              MSE and PSNR use the scaled RGB reference. Temporal residual MSE
-              measures changes in quantization error; it is not a perceptual
-              flicker score.
+              The mistakes are squared before they’re averaged, so a few big
+              ones count for more than lots of tiny ones.
             </p>
           </section>
           <div class="export-section">
-            <a id="gif-export" aria-disabled="true">Download GIF</a
-            ><a id="frame-export" aria-disabled="true">Output frame PNG</a
-            ><a id="report-export" aria-disabled="true">Evidence JSON</a>
+            <a id="gif-export" aria-disabled="true">Save the GIF</a
+            ><a id="frame-export" aria-disabled="true">Save this frame</a
+            ><a id="report-export" aria-disabled="true">Save the numbers</a>
           </div>
           <details class="source-details">
-            <summary>Source & conversion</summary>
+            <summary>Where the film came from</summary>
             <p id="conversion"></p>
             <p id="identity" class="mono"></p>
-            <a id="original-link">Original publisher MP4</a>
+            <a id="original-link">The original film clip</a>
           </details>
         </aside>
       </section>
@@ -219,19 +208,19 @@
     <dialog id="settings" aria-labelledby="settings-title">
       <form id="encode-form">
         <div class="section-heading">
-          <h2 id="settings-title">Encode settings</h2>
-          <button type="button" id="settings-close" aria-label="Close settings">
+          <h2 id="settings-title">Try another way</h2>
+          <button type="button" id="settings-close" aria-label="Close">
             ×
           </button>
         </div>
         <label
-          >Source<select id="source-option">
-            <option value="restaurant">Restaurant / 04-restaurant_15</option>
-            <option value="cafe">Café / 08-cafe_10</option>
+          >Film<select id="source-option">
+            <option value="restaurant">The restaurant</option>
+            <option value="cafe">The café</option>
           </select></label
         >
         <label
-          >Palette budget<select id="colors">
+          >How many colours<select id="colors">
             <option>16</option>
             <option selected>32</option>
             <option>64</option>
@@ -240,33 +229,32 @@
           </select></label
         >
         <fieldset>
-          <legend>Palette scope</legend>
+          <legend>Pick them</legend>
           <label
-            ><input type="radio" name="palette" value="global" checked /> Whole
-            clip</label
+            ><input type="radio" name="palette" value="global" checked /> Once,
+            for the whole film</label
           ><label
-            ><input type="radio" name="palette" value="per-frame" /> Each
-            frame</label
+            ><input type="radio" name="palette" value="per-frame" /> Again for
+            every frame</label
           >
         </fieldset>
         <label
-          >Dither<select id="dither">
-            <option value="none">None</option>
-            <option value="bayer" selected>Bayer 8 × 8</option>
-            <option value="sierra2_4a">Sierra two-row lite</option>
+          >Fake the ones in between<select id="dither">
+            <option value="none">Don’t</option>
+            <option value="bayer" selected>With a dotted pattern</option>
+            <option value="sierra2_4a">By passing mistakes on</option>
           </select></label
         >
         <label id="bayer-field"
-          >Bayer scale <output id="bayer-value">3</output
+          >How faint the pattern is <output id="bayer-value">3</output
           ><input id="bayer-scale" type="range" min="0" max="5" value="3"
         /></label>
         <p class="note">
-          Complete clip · 320 × 134 · original 24 fps · infinite GIF loop. One
-          native worker; four admitted runs at most. Existing results remain
-          immutable.
+          It does the whole film, then checks every dot with a second program.
+          One at a time, with up to four waiting.
         </p>
         <button class="primary" id="encode-submit" type="submit">
-          Encode & verify
+          Squeeze it
         </button>
         <p id="form-status" role="status"></p>
       </form>

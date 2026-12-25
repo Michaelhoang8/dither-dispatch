@@ -11,14 +11,14 @@ from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "evidence/ci-browser"
+OUTPUT = ROOT / "runtime/ci-browser"
 
 
 def wait_for_decoded_output(page, run_id, frame, expected_sha):
     """A completed report can arrive before its asynchronous frame pixels."""
     page.locator("#frame").fill(str(frame))
     page.locator('[data-mode="output"]').click()
-    expect(page.locator("#pixel")).to_contain_text(f"Frame {frame} ·")
+    expect(page.locator("#pixel")).to_contain_text(f"Frame {frame},")
     expect(page.locator("#frame-export")).to_have_attribute("aria-disabled", "false")
     expect(page.locator("#frame-export")).to_have_attribute(
         "href", f"/api/runs/{run_id}/frame/{frame}?mode=output&download=1"
@@ -68,7 +68,7 @@ def main():
         )
         try:
             line = process.stdout.readline().strip()
-            if not line.startswith("Dither Dispatch: "):
+            if not line.startswith("Not many colours: "):
                 raise RuntimeError("Preview failed to start: " + line)
             base = line.split(": ", 1)[1].rstrip("/")
             with sync_playwright() as playwright:
@@ -123,7 +123,7 @@ def main():
                     "() => [...document.querySelectorAll('#filmstrip img')].length===12 && [...document.querySelectorAll('#filmstrip img')].every(image=>image.naturalWidth===1920 && image.naturalHeight===268)"
                 )
                 assert page.evaluate(
-                    "document.fonts.check('16px Commissioner') && document.fonts.check('16px Anybody')"
+                    "document.fonts.check('16px Hind') && document.fonts.check('16px Pixelify')"
                 )
                 checks.append(
                     "Actual retained source, frame and both local fonts loaded"
@@ -137,7 +137,7 @@ def main():
                         frame.dispatchEvent(new Event('input', {bubbles:true}));
                     }
                 }""")
-                expect(page.locator("#pixel")).to_contain_text("Frame 60 ·")
+                expect(page.locator("#pixel")).to_contain_text("Frame 60,")
                 expect(page.locator("#frame-export")).to_have_attribute(
                     "href",
                     "/api/runs/restaurant-global32-bayer/frame/60?mode=output&download=1",
@@ -158,7 +158,7 @@ def main():
                 )
                 page.locator("#play").click()
                 frame = int(page.locator("#frame").input_value())
-                expect(page.locator("#pixel")).to_contain_text(f"Frame {frame} ·")
+                expect(page.locator("#pixel")).to_contain_text(f"Frame {frame},")
                 expect(page.locator("#frame-export")).to_have_attribute(
                     "href",
                     f"/api/runs/restaurant-global32-bayer/frame/{frame}?mode=output&download=1",
@@ -205,7 +205,7 @@ def main():
                 checks.append(
                     "Actual native JSON/GIF/PNG downloads match exact report and decoded frame"
                 )
-                page.locator("#settings-open").click()
+                page.locator("#new-run").click()
                 page.locator("#colors").select_option("16")
                 page.locator('input[name="palette"][value="per-frame"]').check()
                 page.locator("#dither").select_option("sierra2_4a")
@@ -276,12 +276,24 @@ def main():
                 page.goto(base + "/legacy")
                 page.evaluate("document.fonts.ready")
                 expect(page.locator("#status")).not_to_be_empty()
-                assert "Commissioner" in page.locator("body").evaluate(
+                assert "Hind" in page.locator("body").evaluate(
                     "node=>getComputedStyle(node).fontFamily"
                 )
                 checks.append(
-                    "Preserved still-image lab renders with dark custom-font styling"
+                    "The single-picture page draws with its own fonts"
                 )
+                page.goto(base + "/stitch")
+                expect(page.locator("#facts")).to_contain_text("metres of thread")
+                with page.expect_download() as download:
+                    page.locator("#file").click()
+                download.value.save_as(OUTPUT / "sew.dst")
+                raw = (OUTPUT / "sew.dst").read_bytes()
+                assert raw[:3] == b"LA:" and raw[-3:] == b"\x00\x00\xf3"
+                assert page.evaluate(
+                    "document.documentElement.scrollWidth <= innerWidth"
+                )
+                page.screenshot(path=str(OUTPUT / "stitch-phone.png"))
+                checks.append("The stitching page fits a phone and saves a machine file")
                 assert not errors, {
                     "console": errors,
                     "failed_responses": [

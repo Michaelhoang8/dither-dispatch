@@ -1,99 +1,79 @@
 # Dither Dispatch
 
-A palette-animation workbench that encodes real Blender Studio footage with FFmpeg, checks every composited frame with a second decoder, and exposes the trade-offs between palette scope, dithering, file size and timing.
+What do you do when you can't have every colour? This turns a photo into cross-stitch using thread you can actually buy, and shows what happens to a film when it's squeezed into a GIF.
 
-The interface centers a frame viewer, horizontal filmstrip and contextual palette/timing/error inspection. It supports reference/output wipes, a pixel inspector, explicit playback on either the source or GIF timeline, immutable local encodes, cancellation, and GIF/PNG/evidence downloads. The original still-image quantizer remains at `/legacy` with its existing mathematical tests.
+![A photo of a striped bowl being sewn, one thread at a time](docs/images/sewing.webp)
 
-![Restaurant frame 59, reference/output wipe and palette inspection](docs/screenshots/overview.jpg)
+**Try it:** download [stitch/index.html](stitch/index.html) and open it. It's one file, it works offline, and your photo never leaves your computer.
 
-## Actual sources and measured results
+## Stitch it
 
-Two complete **Coffee Run production lighting previews**, `04-restaurant_15` and `08-cafe_10`, are included with their original bytes. They are not final-film excerpts. They total **3,264,383 bytes**, contain **164 and 151 frames** at **24 fps**, and are licensed **CC BY 4.0**. Attribution: **(CC) Blender Foundation | studio.blender.org**. [Source manifest](sources/manifest.json) · [Publisher license](https://studio.blender.org/projects/coffee-run/pages/licensing/)
+Pick a photo, or use your own. It chooses the reels of thread, plans the sewing, and gives you two things to take away: a file an embroidery machine can read, and a chart for sewing it by hand.
 
-All six retained exports use 320 × 134 encoded-RGB references. One palette entry is reserved for transparency, so a budget of 32 permits at most 31 quantized opaque colors. These are measured comparisons, not a universal ranking of dithering methods.
+The hard part isn't the colours. Every time the needle has to move without sewing, the machine stops, cuts the thread, moves and starts again. So the order matters. For the striped bowl, 90 crosses wide with 14 reels:
 
-| Clip / palette / dither | GIF bytes | RGB MSE | PSNR dB | Temporal residual MSE |
-| --- | ---: | ---: | ---: | ---: |
-| Restaurant / whole clip, 32 / Bayer | 1,460,623 | 103.696 | 27.973 | 75.955 |
-| Restaurant / whole clip, 32 / none | 1,238,193 | 99.816 | 28.139 | 75.518 |
-| Restaurant / per frame, 32 / Bayer | 1,766,146 | 57.348 | 30.546 | 60.840 |
-| Restaurant / whole clip, 64 / Sierra | 2,845,748 | 95.373 | 28.337 | 151.284 |
-| Café / whole clip, 32 / Bayer | 876,941 | 91.383 | 28.522 | 46.424 |
-| Café / per frame, 32 / none | 1,633,300 | 111.998 | 27.639 | 99.156 |
+|  | Row by row, like a printer | In one go |
+| --- | ---: | ---: |
+| Cuts | 978 | 243 |
+| Time at the machine | 2 h 20 | 60 min |
 
-Pillow and FFmpeg agree on **every decoded RGB byte in all 958 output frames**. An [independent reconciliation](evidence/independent-reconciliation.json), which imports no application modules, reconstructs source references and verifies every frame hash, delay, per-frame metric and aggregate metric. Original source timestamps were separately checked with [ffprobe](evidence/source-probe-verification.json).
+It does that by treating each patch of colour as a puzzle: go along every line without lifting the thread. Where a patch has dead ends, it pairs up the nearest ones and sews the short way between them twice.
 
-Neither source declares color metadata. The project explicitly assumes limited-range BT.709 YUV and converts to full-range encoded RGB; it does not claim knowledge of the original artistic color pipeline. RGB MSE/PSNR are not perceptual scores. Temporal residual error measures changes in quantization error, not human flicker perception.
+## Not many colours
 
-## Run locally
+The other half is about film. A GIF gets at most 256 colours at a time. This takes two real clips from Blender Studio's *Coffee Run*, squeezes them different ways, and lets you slide between the real thing and the squeezed one on any frame, press on any dot, and see how far out of step the timing gets.
 
-Python 3.11+ and Node 22+ are covered by the authored CI configuration. No account, API key, Docker or cloud service is needed.
+![A film frame, half real and half with only 31 colours](docs/images/film.webp)
+
+| Film | Colours picked | In between | Size | How wrong |
+| --- | --- | --- | ---: | ---: |
+| Restaurant | 32, once | dotted | 1.46 MB | 104 |
+| Restaurant | 32, once | nothing | 1.24 MB | 100 |
+| Restaurant | 32, every frame | dotted | 1.77 MB | 57 |
+| Restaurant | 64, once | mistakes passed on | 2.85 MB | 95 |
+| Café | 32, once | dotted | 0.88 MB | 91 |
+| Café | 32, every frame | nothing | 1.63 MB | 112 |
+
+"How wrong" is the average squared difference per dot. Picking new colours for every frame nearly halved it for the restaurant, and made the café worse. Lower isn't always nicer to look at, either: the dotted ones score worse and look smoother.
+
+## Run it
+
+Python 3.11 or newer.
 
 ```sh
-python -m venv .venv
-# Activate .venv for your shell.
 python -m pip install -r requirements-lock.txt
 python run.py --port 8916
 ```
 
-Open <http://127.0.0.1:8916/>. Select an encode, scrub a frame, inspect its palette or timing, then open **Encode settings** to run a native encode. Playback starts only after an explicit click and verified preload. Its clock is a nominal schedule; browser refresh can skip frames. Scrubbing, selection changes and hidden tabs pause it.
+Then open <http://127.0.0.1:8916>. The single-picture page is at `/legacy`.
 
-One worker owns one local SQLite ledger. Requests freeze source bytes, options and implementation identity. A result is exportable only after validation and its report digest commits to the ledger. Cancelled, failed and interrupted work has no partial export. A real [owner-loss drill](evidence/owner-loss.json) kills a controlled process, confirms its FFmpeg child stops, then checks recovery and export rejection.
+<details>
+<summary>Good to know</summary>
 
-## Reproduce and verify
+- Threads are chosen in CIELAB, where distance is close to how different two colours look. It adds the most helpful reel one at a time, then keeps swapping until no swap helps.
+- Photos are shrunk in linear light, so fine stripes don't go dark. Colours are pushed a little bolder than the photo, because thread looks duller than a screen.
+- The path is an Euler trail (Hierholzer's walk) over the graph of arms. Dead ends are paired nearest first, which is good but not always the shortest. Patches are then joined nearest first too.
+- The machine file is Tajima DST: three bytes a move, up to 12.1 mm each way. DST doesn't store colours, so load the reels in the order the page lists them.
+- The time is an estimate: 700 stitches a minute, 6 seconds a cut, a minute and a half to change a reel by hand. It hasn't been tried on a real machine, so sew it on scrap first.
+- Film squeezing is done by FFmpeg. The planning, checking, job queue and pages are this project's own.
+- The film clips don't say which colour system they use, so it assumes the usual one for HD (BT.709).
+
+More detail: [how the film side works](docs/ARCHITECTURE.md), [running it](docs/RUNBOOK.md), [what it trusts](docs/THREAT_MODEL.md), [where everything came from](docs/PROVENANCE.md), [the single-picture page](docs/LEGACY.md).
+
+</details>
+
+## Checking it
 
 ```sh
-python scripts/acquire_sources.py
-python scripts/qualify.py
-python scripts/reconcile.py
-python scripts/verify_lifecycle.py
-python -m unittest discover -s tests -v
-node --test
-npm run check
+node --test stitch/stitch.test.js tests/*.js
+python -m unittest discover -s tests
 ```
 
-`qualify.py` regenerates the six comparisons. Each report records the actual executable hash, version, arguments and measured times. Timings are single local observations; no speedup or platform-independent byte identity is claimed. CI regenerates and reconciles outputs separately on each runner.
+- Every arm of every cross is sewn, nothing extra is, and the thread never lifts inside a patch.
+- [pyembroidery](https://github.com/EmbroidePy/pyembroidery), a separate program, reads the machine file for all four photos and finds every needle hole where it was planned, and the same number of cuts.
+- Every dot of all 958 squeezed film frames is decoded by two programs, FFmpeg and Pillow, and they have to agree. [A separate script](scripts/reconcile.py) that shares no code works the scores out again.
+- Killing the app halfway through a job stops FFmpeg too, and never leaves a half-finished GIF behind.
 
-Local verification passed **36 Python tests and 16 Node tests**, including preserved legacy tests, actual HTTP downloads/sequence bytes, concurrent admission/idempotency, cancellation/publication races, implementation drift, six rehashed corruption mutations, and stale async UI results. [Validation record](evidence/local-validation.json). A separate [numerical source review](evidence/numerical-review.json) documents its narrower, source-only scope. Hosted browser automation is authored separately; execution and recordings are reported only after an actual run.
+## Licences
 
-A subsequent request-admission fix passed **38 Python tests and 19 Node tests**, including rapid selection replacement and real HTTP connections abandoned during decoding. It bounds active transfers, discards obsolete queued frames, and retains request-level diagnostics in hosted checks. [Follow-up evidence and attribution limits](evidence/request-admission-review.json).
-
-## Running application evidence
-
-The [browser session](evidence/browser-session.json) records actual playback, frame inspection, a newly submitted Café encode, cancellation and mobile/legacy checks. These are screenshots of the running application. Their [manifest](docs/screenshots/manifest.json) records decoded dimensions and exact hashes; the session distinguishes captures before and after two UI-only corrections.
-
-The browser-created 16-color, per-frame Sierra encode completed all 151 Café frames. Its downloaded [GIF](evidence/browser-animation.gif), [frame 68 PNG](evidence/browser-frame-68.png) and [JSON report](evidence/browser-encode.json) match the live SQLite record and every composited frame. [Download verification](evidence/browser-export-verification.json) · [Independent source/quality reconciliation, 1,109 total frames](evidence/browser-native-reconciliation.json). At pixel (160, 67), frame 68 changes from RGB (179, 107, 138) to (137, 115, 128), matching the inspector.
-
-![Actual browser-created Café encode, frame 68](docs/screenshots/browser-encode.jpg)
-
-![Source PTS and GIF centisecond timing inspection](docs/screenshots/timing.jpg)
-
-![Encoded RGB error and temporal residual inspection](docs/screenshots/error.jpg)
-
-![Source frame and declared color conversion](docs/screenshots/source.jpg)
-
-The settings capture shows the reopened drawer configured for Café, 16 colors, per-frame palettes and Sierra. It is not a capture of the original submission instant.
-
-![Reopened encode settings](docs/screenshots/encode-settings.jpg)
-
-A separate Restaurant 256-color encode was cancelled during validation. Its seven ledger events, absent staging directory, HTTP export rejection and post-cancellation absence of child processes were [independently checked](evidence/browser-cancellation-verification.json). This snapshot does not establish the historical child PID or a kill-latency guarantee.
-
-![Actual terminal cancellation, with no verified output or exports](docs/screenshots/cancellation.jpg)
-
-![Mobile workbench with loaded filmstrip and no page overflow](docs/screenshots/mobile.jpg)
-
-![Preserved still-image diffusion workflow](docs/screenshots/legacy.jpg)
-
-## Limits
-
-There is no live streaming, CDN, CEF, GStreamer, DRM, adaptive-bitrate delivery, production authentication, or claimed Rust/C++ implementation. Native codec work is FFmpeg's; the authored pipeline, validation, ledger and service are Python, with a JavaScript browser instrument.
-
-[Architecture and math](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Provenance and licenses](docs/PROVENANCE.md) · [Preserved still-image scope](docs/LEGACY.md)
-
-Original code is [MIT](LICENSE). Footage and derived media retain [CC BY 4.0](sources/CC-BY-4.0.txt). Anybody and Commissioner retain their bundled SIL Open Font License notices. FFmpeg is installed through a pinned third-party package and retains its own license; no native executable is committed.
-
-## Hosted execution and recording
-
-Hosted checks passed Linux Python 3.11/3.13, Windows Python 3.13 and Chromium. [Retained results and capture provenance](docs/CI.md) include the three independently rechecked native media sets and the corrected capture workflow. [Watch the actual 14.72-second workflow](evidence/ci/followup-46331522246/actual-browser-evidence/ci-browser/workflow.mp4).
-
-The later [request-admission follow-up](docs/CI.md#request-admission-follow-up) also passed all four jobs, including 60 rapid scrubs and 82 recorded network responses without HTTP errors. Its [15.48-second recording](evidence/ci/request-admission-46334553797/actual-browser-evidence/ci-browser/workflow.mp4) and independently rechecked media are retained separately.
+Code: [MIT](LICENSE). Film: **(CC) Blender Foundation | studio.blender.org**, [CC BY 4.0](sources/CC-BY-4.0.txt), and so are the GIFs made from it. Photos: The Metropolitan Museum of Art, CC0. Thread colours: pyembroidery, MIT. Fonts: Pixelify Sans and Hind, OFL.

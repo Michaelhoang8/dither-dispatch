@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stitch it</title>
+<style>
+@font-face{font-family:Pixelify;src:url(data:font/woff2;base64,@@SHOW@@);font-weight:400 700}
+@font-face{font-family:Hind;src:url(data:font/woff2;base64,@@TEXT@@);font-weight:500}
+@font-face{font-family:Hind;src:url(data:font/woff2;base64,@@BOLD@@);font-weight:700}
+:root{--denim:#28497f;--deep:#182f57;--wash:#dce7f4;--red:#d61f33;--top:#f0a33f;--ink:#14213a;--side:max(18px,calc(50vw - 610px))}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#fff;font:500 18px/1.5 Hind,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Pixelify,monospace;line-height:.98;margin:0;font-weight:700}
+h1{font-size:clamp(70px,12vw,164px);letter-spacing:-.03em}
+h2{font-size:clamp(40px,5.4vw,70px);letter-spacing:-.01em}
+h3{font-size:28px}
+p{margin:12px 0 0;max-width:62ch}
+section{padding:56px var(--side)}
+button,select{font:700 17px/1.2 Hind;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--top);outline-offset:3px}
+#top{background:var(--denim);color:#fff;padding-top:26px}
+#title{display:flex;flex-wrap:wrap;gap:6px 44px;align-items:end;margin-bottom:26px}
+#title p{font-size:20px;max-width:44ch;margin:0 0 16px}
+#work{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:44px;align-items:start}
+#hoop{position:relative;border-radius:26px;padding:20px;background:#d9a866;box-shadow:inset 0 0 0 5px #a87738,inset 0 0 0 14px #e9c28a,0 12px 0 var(--deep)}
+#cloth{display:block;width:100%;height:auto;border-radius:10px;background:#fbfaf6}
+/* a jeans pocket, with its two rows of orange thread */
+.pocket{background:#fff;color:var(--ink);padding:24px 26px 44px;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),50% 100%,0 calc(100% - 34px));position:relative}
+.pocket .t{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);pointer-events:none}
+#photos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#photos button{padding:0;border:4px solid #0000;background:none;border-radius:8px;overflow:hidden;line-height:0}
+#photos button[aria-pressed=true]{border-color:var(--red)}
+#photos img{width:100%;aspect-ratio:1;object-fit:cover}
+.own{display:block;border:3px dashed var(--ink);border-radius:8px;text-align:center;padding:8px;margin-top:10px;font-weight:700;cursor:pointer;position:relative}
+.own:focus-within{outline:4px solid var(--top)}
+.own input{position:absolute;opacity:0;inset:0;width:100%;cursor:pointer}
+label.s{display:block;margin-top:14px;font-weight:700}
+label.s output{float:right}
+input[type=range]{width:100%;accent-color:var(--red);display:block;height:26px;margin:0}
+label.c{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:700}
+label.c input{width:22px;height:22px;accent-color:var(--red)}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.go button{border:3px solid var(--ink);background:#fff;border-radius:8px;padding:9px 15px 7px}
+.go .big{background:var(--red);border-color:var(--red);color:#fff}
+#facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:34px}
+#facts div{border-top:4px dashed var(--top);padding-top:10px;line-height:1.25}
+#facts b{display:block;font:700 40px/1.05 Hind}
+#reels{background:var(--wash)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px;margin-top:26px;padding:0;list-style:none}
+#list li{display:flex;gap:14px;align-items:center;line-height:1.2}
+#list svg{width:52px;height:60px;flex:none}
+#list b{display:block}
+#enough{display:block;width:100%;max-width:920px;height:auto;margin-top:30px;overflow:visible}
+svg text{font:700 17px Hind;fill:var(--ink)}
+#path{background:var(--red);color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;margin-top:28px}
+.two canvas{display:block;width:100%;height:auto;background:#fff;border-radius:10px;margin-top:12px}
+.two p{margin-top:8px}
+#use{background:#fff}
+details{margin-top:22px;max-width:74ch}summary{font-weight:700;cursor:pointer}
+footer{padding:24px var(--side) 30px;background:var(--deep);color:#fff;font-size:16px}footer p{margin:0 0 6px;max-width:96ch}
+footer a{color:inherit}
+@media(max-width:1020px){#work{grid-template-columns:minmax(0,1fr)}#facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}#hoop{padding:14px;border-radius:18px}#list{grid-template-columns:repeat(2,minmax(0,1fr))}svg#enough text{font-size:26px}#facts b{font-size:33px}}
+</style>
+<section id="top">
+<div id="title"><h1>Stitch it</h1><p>Turn a photo into cross-stitch, in thread you can actually buy, and get a file an embroidery machine can sew.</p></div>
+<div id="work">
+<div id="hoop"><canvas id="cloth" role="img"></canvas></div>
+<div class="pocket"><svg class="t" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0V94L50 100L100 94V0" fill="none" stroke="#f0a33f" stroke-width="3" stroke-dasharray="9 6" vector-effect="non-scaling-stroke"/></svg>
+<div id="photos" role="group" aria-label="Photo"></div>
+<label class="own">Use your own photo<input type="file" id="own" accept="image/*"></label>
+<label class="s">Crosses across <output id="acrosso"></output><input type="range" id="across" min="40" max="140" step="2" value="90"></label>
+<label class="s">Reels of thread <output id="manyo"></output><input type="range" id="many" min="2" max="24" value="14"></label>
+<label class="c"><input type="checkbox" id="bare" checked>Leave the background as cloth</label>
+<label class="c"><input type="checkbox" id="mix">Mix threads for in-between colours</label>
+<div class="go"><button class="big" id="sew">Watch it sew</button><button id="file">Get the machine file</button><button id="chart">Get a chart to sew by hand</button></div>
+</div>
+</div>
+<div id="facts" aria-live="polite"></div>
+</section>
+<section id="reels">
+<h2 id="reelsh"></h2>
+<p>These are real reels: 78 colours from Janome’s chart. It picks the set that looks closest to the photo, judging the way eyes do, not the way screens do.</p>
+<ul id="list"></ul>
+<svg id="enough" viewBox="0 0 920 330" role="img"></svg>
+<p id="enoughp"></p>
+</section>
+<section id="path">
+<h2>Don’t cut the thread</h2>
+<p>Every time the needle moves without sewing, the machine stops, cuts, moves and starts again. So the trick is to go along every line once without lifting. That’s an old puzzle about crossing all the bridges of a town, and it has an answer: pair up the dead ends, and sew the short way between them twice.</p>
+<div class="two"><div><h3>Like a printer, row by row</h3><canvas id="dull" width="560" height="400"></canvas><p id="dullp"></p></div><div><h3>All in one go</h3><canvas id="smart" width="560" height="400"></canvas><p id="smartp"></p></div></div>
+</section>
+<section id="use">
+<h2>Where this gets used</h2>
+<p>Machines that sew, cut, print, weld or place parts on circuit boards all have this job: the same work, in an order that wastes the least time moving. And whenever something has to be made in a few fixed colours, like a label, a carpet, an e-reader screen or a tin of sweets, somebody has to choose which ones.</p>
+<details><summary>Good to know</summary>
+<p>The file is a DST, made by Tajima and read by nearly every embroidery machine. It was checked by reading it back with a separate program, but it hasn’t been sewn on a real machine. Try it on scrap cloth first, with something stiff behind it.</p>
+<p>DST files don’t hold colours, only when to stop and change the reel. Keep the list of reels: they’re sewn in that order.</p>
+<p>Crosses are 2 mm. Times assume 700 stitches a minute, 6 seconds for each cut and a minute and a half to change the reel by hand.</p>
+<p>Your photo never leaves this page. Thread colours are what they look like on a screen, so check them against the real thing.</p>
+</details>
+</section>
+<footer><p>Photos: The Metropolitan Museum of Art, Open Access (CC0): <a href="https://www.metmuseum.org/art/collection/search/186177">bowl, about 1881</a>, <a href="https://www.metmuseum.org/art/collection/search/205482">vase, 1760</a>, <a href="https://www.metmuseum.org/art/collection/search/14344">vase, 1883–86</a>, <a href="https://www.metmuseum.org/art/collection/search/186683">bowl, about 1560–70</a>.</p><p>Thread chart from pyembroidery (MIT). Fonts: Pixelify Sans and Hind, OFL.</p></footer>
+<script type="module">
+const DATA = @@DATA@@;
+@@CODE@@
+</script>
+</html>

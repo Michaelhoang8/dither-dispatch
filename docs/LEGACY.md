@@ -1,12 +1,8 @@
-This document preserves the original still-image algorithm scope. Its older screenshots predate the dark theme; the current running interface is available at `/legacy`.
+# Just one picture
 
-# Dither Dispatch
+How the single-picture page (`/legacy`) works.
 
 A small local print studio for palette quantization, ordered dithering, and Floyd–Steinberg error diffusion. Compare the same source across all three methods, inspect individual pixels, and export exact-resolution prints and reproducible sessions.
-
-The output sits on a paper-like canvas beside a compact source preview and persistent ink controls. A crosshair links pointer and keyboard selection to the pixel loupe. Method changes fade in briefly; reduced-motion settings disable the transition.
-
-![The print studio](workbench.png)
 
 ## Run
 

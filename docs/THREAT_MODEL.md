@@ -1,6 +1,6 @@
 # Local trust boundary
 
-This is a loopback portfolio workbench for two known clips, without authentication, Internet deployment or multi-user isolation. The legacy still-image page retains its separate browser-only upload bounds.
+This is a workbench that only runs on your own computer, for two known clips, without authentication, Internet deployment or multi-user isolation. The legacy still-image page retains its separate browser-only upload bounds.
 
 HTTP accepts enumerated settings, bounded keys/IDs/indices and cancellation revisions. Strict JSON rejects duplicates, trailing values, non-finite constants, unknown fields and oversized bodies. Exact loopback Host checks, a custom mutation header and Origin validation prevent ordinary cross-origin browser submissions. There is no shell construction, arbitrary filter text, remote media ingestion or public database/filesystem route.
 

@@ -5,11 +5,11 @@ Install `requirements-lock.txt` in a local virtual environment, then run `python
 ## Review an encode
 
 1. Choose Restaurant/Café and an encode. Scrub or click a filmstrip frame.
-2. Use Wipe and click a pixel to compare the exact reference/output pair.
-3. Inspect Timing for source PTS and GIF delay; inspect Error for frame/clip statistics.
+2. Press **Slide between** and click a pixel to compare the exact reference/output pair.
+3. Open **Timing** for how far out of step it is, and **Mistakes** for frame/clip statistics.
 4. Explicitly Play on the source/GIF nominal schedule. Pause before downloading the exact output frame.
-5. Open Encode settings and submit bounded palette settings. This creates a new immutable run.
-6. Download the completed GIF or evidence JSON; the report binds sources, reference/output frames and artifacts.
+5. Press **Try another** and pick the settings. This creates a new immutable run.
+6. Download the completed GIF or numbers; the report binds sources, reference/output frames and artifacts.
 
 The original browser-only still-image upload/quantizer is at `/legacy`.
 

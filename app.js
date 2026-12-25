@@ -6,7 +6,7 @@ let source = example(),
   method = "diffusion",
   id = 0,
   pixel = { x: 96, y: 72 },
-  name = "PROCEDURAL LANDSCAPE",
+  name = "A made-up landscape",
   busy = false;
 function options() {
   return {
@@ -39,7 +39,7 @@ function run() {
     results = null;
     controls();
     $("error").textContent = "";
-    $("status").textContent = "Processing image…";
+    $("status").textContent = "Working on it";
     $("spread-label").textContent = o.strength;
     worker.postMessage({ id: ++id, image: source, options: o });
   } catch (e) {
@@ -49,7 +49,7 @@ function run() {
     controls();
     $("error").textContent = e.message;
     $("status").textContent =
-      "Settings need attention. Previous preview is not exportable.";
+      "Something there won’t work. This is still the last one.";
   }
 }
 worker.onmessage = ({ data }) => {
@@ -60,8 +60,7 @@ worker.onmessage = ({ data }) => {
     $("error").textContent = data.error;
   } else {
     results = data.results;
-    $("status").textContent =
-      "Three methods ready. Exports preserve the exact processing pixels.";
+    $("status").textContent = "";
     render();
   }
   controls();
@@ -69,8 +68,7 @@ worker.onmessage = ({ data }) => {
 worker.onerror = () => {
   busy = false;
   results = null;
-  $("error").textContent =
-    "The processing worker failed. Reload to start a new worker.";
+  $("error").textContent = "It stopped partway. Reload the page.";
   controls();
 };
 function render() {
@@ -86,8 +84,7 @@ function render() {
       easing: "ease-out",
     });
   $("source-label").textContent = name;
-  $("dimensions").textContent = `${source.width} × ${source.height} PIXELS`;
-  $("output-label").textContent = "02 / " + method.toUpperCase();
+  $("dimensions").textContent = `${source.width} by ${source.height} dots`;
   for (const b of document.querySelectorAll("[data-method]"))
     b.setAttribute("aria-pressed", b.dataset.method === method);
   $("swatches").replaceChildren(
@@ -117,9 +114,6 @@ function render() {
       return tr;
     }),
   );
-  const diffusion = results.find((r) => r.method === "diffusion");
-  $("balance").textContent =
-    `Diffusion accounting residual: ${Math.max(...diffusion.metrics.conservationError.map(Math.abs)).toExponential(2)} byte-units. Boundary losses are included, with no working-value clipping.`;
   inspect();
 }
 function inspect() {
@@ -130,9 +124,9 @@ function inspect() {
   $("pixel-marker").style.left = `${(100 * (pixel.x + 0.5)) / source.width}%`;
   $("pixel-marker").style.top = `${(100 * (pixel.y + 0.5)) / source.height}%`;
   const p = pixel.y * source.width + pixel.x;
-  $("pixel-position").textContent = `(${pixel.x}, ${pixel.y})`;
+  $("pixel-position").textContent = `Dot ${pixel.x}, ${pixel.y}`;
   $("pixel-values").textContent =
-    `Source ${[...source.rgb.slice(p * 3, p * 3 + 3)].join(", ")}\nPrint  ${[...r.rgb.slice(p * 3, p * 3 + 3)].join(", ")}\nInk ${r.options.palette[r.indices[p]]}`;
+    `Should be ${[...source.rgb.slice(p * 3, p * 3 + 3)].join(", ")}\nCame out ${[...r.rgb.slice(p * 3, p * 3 + 3)].join(", ")}\nInk ${r.options.palette[r.indices[p]]}`;
   const ctx = $("loupe").getContext("2d");
   ctx.clearRect(0, 0, 144, 144);
   for (let y = 0; y < 9; y++)
@@ -188,13 +182,13 @@ $("colors").oninput = () => {
   results = null;
   busy = false;
   controls();
-  $("status").textContent = "Ink draft · choose Set inks to apply.";
+  $("status").textContent = "Press Use these to try them.";
 };
 $("apply-colors").onclick = run;
 for (const key of ["size", "strength", "serpentine"]) $(key).onchange = run;
 $("example").onclick = () => {
   source = example();
-  name = "PROCEDURAL LANDSCAPE";
+  name = "A made-up landscape";
   pixel = { x: 96, y: 72 };
   run();
 };
@@ -213,7 +207,7 @@ $("image-file").onchange = async () => {
       file.size > 8 * 1024 * 1024 ||
       !["image/png", "image/jpeg", "image/webp"].includes(file.type)
     )
-      throw Error("Use PNG, JPEG, or WebP up to 8 MiB.");
+      throw Error("That has to be a PNG, JPEG or WebP under 8 MB.");
     bitmap = await createImageBitmap(file);
     if (bitmap.width * bitmap.height > 16000000)
       throw Error("Decoded images must be at most 16 megapixels.");
@@ -231,7 +225,7 @@ $("image-file").onchange = async () => {
       rgb.set(rgba.slice(p * 4, p * 4 + 3), p * 3);
     if (ticket !== id) return;
     source = { width: canvas.width, height: canvas.height, rgb };
-    name = "IMPORTED IMAGE";
+    name = "Your picture";
     pixel = { x: 0, y: 0 };
     run();
   } catch (e) {
@@ -314,7 +308,7 @@ $("session-file").onchange = async () => {
     if (ticket !== id) return;
     source = s.source;
     method = s.method;
-    name = "SAVED SESSION";
+    name = "A saved one";
     $("colors").value = s.options.palette.join(" ");
     $("palette").value = "custom";
     $("size").value = s.options.size;

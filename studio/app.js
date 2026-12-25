@@ -23,7 +23,7 @@ export function timecode(frame, fps = 24) {
 }
 
 export function formatBytes(bytes) {
-  return `${(bytes / 1024).toFixed(0)} KiB`;
+  return `${(bytes / 1e6).toFixed(2)} MB`;
 }
 
 export function scheduledFrame(boundaries, duration, elapsed) {
@@ -245,10 +245,7 @@ function initialize() {
         image.alt = "";
         button.append(
           image,
-          element(
-            "span",
-            source.id === "cafe" ? "Café / 08" : "Restaurant / 04",
-          ),
+          element("span", source.id === "cafe" ? "The café" : "The restaurant"),
         );
         button.addEventListener("click", () => {
           if (source.id === state.source) return;
@@ -269,10 +266,10 @@ function initialize() {
       );
     const source = sourceRecord();
     $("source-facts").textContent =
-      `${source.frame_count} frames · 24 fps · ${source.source_duration_seconds.toFixed(3)} s · complete lighting preview`;
+      `${source.frame_count} frames, ${source.source_duration_seconds.toFixed(1)} seconds`;
     $("conversion").textContent =
-      `${source.title}. ${source.color_assumption} Lanczos scale:1910 ×800 →320 ×134.`;
-    $("identity").textContent = `Publisher SHA256 ${source.sha256}`;
+      `${source.title}, from a lighting test for Coffee Run. Shrunk to 320 by 134. ${source.color_assumption}`;
+    $("identity").textContent = `Fingerprint ${source.sha256}`;
     $("original-link").href = `/${source.file}`;
   }
   function renderRuns() {
@@ -280,8 +277,7 @@ function initialize() {
     const selected = state.runs.filter(
       (run) => run.options.source === state.source,
     );
-    $("run-count").textContent =
-      `${selected.length} ${selected.length === 1 ? "result" : "results"}`;
+    $("run-count").textContent = "";
     for (const run of selected) {
       const row = element("div", undefined, "run-row");
       const button = element(
@@ -292,12 +288,12 @@ function initialize() {
       button.setAttribute("aria-pressed", String(run.id === state.run));
       const label = element(
         "span",
-        `${run.options.colors} colors / ${run.options.dither === "sierra2_4a" ? "Sierra" : run.options.dither === "bayer" ? "Bayer" : "No dither"}`,
+        `${run.options.colors} colours, ${run.options.dither === "sierra2_4a" ? "mistakes passed on" : run.options.dither === "bayer" ? "dotted" : "nothing faked"}`,
       );
       label.append(
         element(
           "small",
-          `${run.options.palette === "global" ? "Whole-clip" : "Per-frame"} palette · ${run.retained ? "retained study" : run.status === "completed" ? "local run" : run.phase}`,
+          `Picked ${run.options.palette === "global" ? "once" : "for every frame"}${run.retained ? "" : run.status === "completed" ? ". Yours" : `. ${run.phase}`}`,
         ),
       );
       button.append(
@@ -309,7 +305,7 @@ function initialize() {
         ),
         element(
           "span",
-          run.quality ? `${run.quality.rgb_mse.toFixed(2)} MSE` : "—",
+          run.quality ? `${run.quality.rgb_mse.toFixed(0)} wrong` : "",
           "result-value",
         ),
       );
@@ -319,7 +315,7 @@ function initialize() {
         ["queued", "running"].includes(run.status) &&
         run.phase !== "cancelling"
       ) {
-        const cancel = element("button", "Cancel", "cancel");
+        const cancel = element("button", "Stop", "cancel");
         cancel.addEventListener("click", async () => {
           cancel.disabled = true;
           try {
@@ -327,9 +323,7 @@ function initialize() {
             await post(`/api/runs/${run.id}/cancel`, {
               revision: fresh.revision,
             });
-            notice(
-              "Cancellation requested. Only the owned local encode is stopped.",
-            );
+            notice("Stopping it.");
             await refresh();
           } catch (error) {
             notice(error.message);
@@ -372,15 +366,15 @@ function initialize() {
     ])
       $(name).replaceChildren();
     for (const name of ["timing", "error-chart"])
-      $(name).setAttribute("aria-label", "No verified output selected");
+      $(name).setAttribute("aria-label", "Nothing to show yet");
     for (const name of ["frame", "previous", "next", "play"])
       $(name).disabled = true;
     $("timecode").textContent = "—";
     $("frame-position").textContent = "—";
-    $("palette-label").textContent = "No verified frame";
+    $("palette-label").textContent = "Nothing to show yet";
     $("frame-source").textContent = "—";
     $("frame-clock").textContent = "—";
-    $("pixel").textContent = "No decoded frame selected.";
+    $("pixel").textContent = "Nothing to show yet.";
     renderRuns();
     try {
       const row = state.runs.find((run) => run.id === id);
@@ -388,7 +382,7 @@ function initialize() {
         $("verification").textContent = row?.phase || "Unavailable";
         notice(
           row?.error ||
-            "This run has no verified output yet. Export links remain disabled.",
+            "This one isn’t finished, so there’s nothing to save yet.",
         );
         return;
       }
@@ -402,7 +396,7 @@ function initialize() {
       renderSources();
       renderRuns();
       renderFilmstrip();
-      $("verification").textContent = "Pixels verified";
+      $("verification").textContent = "Every dot checked";
       $("frame").max = report.frames.length - 1;
       for (const name of ["frame", "previous", "next", "play"])
         $(name).disabled = false;
@@ -441,27 +435,21 @@ function initialize() {
       const bitmap = await createImageBitmap(blob);
       const valid = bitmap.width === 1920 && bitmap.height === 268;
       bitmap.close();
-      if (!valid)
-        throw new Error(
-          "Filmstrip dimensions differ from the retained layout.",
-        );
+      if (!valid) throw new Error("The row of frames came out the wrong size.");
       if (!selection.current(ticket) || state.run !== run) return;
       url = URL.createObjectURL(blob);
       if (filmstripURL) URL.revokeObjectURL(filmstripURL);
       filmstripURL = url;
     } catch (error) {
       if (selection.current(ticket))
-        notice(`Filmstrip unavailable. ${error.message}`);
+        notice(`Couldn’t draw the row of frames. ${error.message}`);
       return;
     }
     for (let slot = 0; slot < 12; slot++) {
       const index = Math.round((slot * (count - 1)) / 11);
       const button = element("button");
       button.dataset.frame = index;
-      button.setAttribute(
-        "aria-label",
-        `Inspect source frame ${index}, ${timecode(index)}`,
-      );
+      button.setAttribute("aria-label", `Go to frame ${index}`);
       const thumbnail = element("div", undefined, "thumbnail"),
         image = element("img");
       image.src = url;
@@ -503,11 +491,10 @@ function initialize() {
     $("frame").value = index;
     $("timecode").textContent = timecode(index);
     $("frame-position").textContent =
-      `${index + 1} / ${state.report.frames.length}`;
-    $("frame-source").textContent =
-      `FRAME ${String(index).padStart(3, "0")} / SOURCE ${index}/24 s`;
+      `${index + 1} of ${state.report.frames.length}`;
+    $("frame-source").textContent = `Frame ${index}`;
     $("frame-clock").textContent =
-      `GIF ${state.report.frames[index].delay_cs * 10} ms`;
+      `On screen for ${state.report.frames[index].delay_cs} hundredths`;
     for (const node of $("filmstrip").children)
       node.classList.toggle("active", Number(node.dataset.frame) === index);
     renderInspector();
@@ -550,7 +537,7 @@ function initialize() {
     $("play").disabled = !state.report;
     $("play").textContent = "Play";
     $("play").setAttribute("aria-pressed", "false");
-    $("playback-status").textContent = "Paused · no autoplay";
+    $("playback-status").textContent = "Paused";
     if (state.report) {
       renderInspector();
       setExports();
@@ -564,7 +551,7 @@ function initialize() {
       return;
     }
     if (!state.report) {
-      notice("Choose a completed encode before playing.");
+      notice("Pick a finished one first.");
       return;
     }
     const ticket = playRevision.next(),
@@ -573,7 +560,7 @@ function initialize() {
     playbackAbort?.abort();
     playbackAbort = new AbortController();
     $("play").disabled = true;
-    $("playback-status").textContent = "Preloading verified frames…";
+    $("playback-status").textContent = "Getting the frames";
     try {
       if (!state.sequence || state.sequence.run !== run) {
         const load = async (mode) => {
@@ -640,8 +627,9 @@ function initialize() {
       const start = performance.now() - boundaries[state.frame];
       let previous = -1,
         lastInspector = -Infinity;
-      $("playback-status").textContent =
-        `${gifClock ? "GIF delays" : "24 fps source"} · nominal preview clock`;
+      $("playback-status").textContent = gifClock
+        ? "At the GIF’s speed"
+        : "At the film’s speed";
       const tick = (now) => {
         if (!playRevision.current(ticket) || !state.playing || document.hidden)
           return;
@@ -668,11 +656,10 @@ function initialize() {
           $("frame").value = index;
           $("timecode").textContent = timecode(index);
           $("frame-position").textContent =
-            `${index + 1} / ${report.frames.length}`;
-          $("frame-source").textContent =
-            `FRAME ${String(index).padStart(3, "0")} / SOURCE ${index}/24 s`;
+            `${index + 1} of ${report.frames.length}`;
+          $("frame-source").textContent = `Frame ${index}`;
           $("frame-clock").textContent =
-            `GIF ${report.frames[index].delay_cs * 10} ms`;
+            `On screen for ${report.frames[index].delay_cs} hundredths`;
           exportLink("frame-export", null);
           if (now - lastInspector >= 250) {
             renderInspector();
@@ -714,8 +701,8 @@ function initialize() {
       context.clip();
       context.drawImage(state.original, 0, 0);
       context.restore();
-      context.strokeStyle = "#f4a67e";
-      context.lineWidth = 1;
+      context.strokeStyle = "#ffffff";
+      context.lineWidth = 2;
       context.beginPath();
       context.moveTo(edge, 0);
       context.lineTo(edge, 134);
@@ -746,7 +733,7 @@ function initialize() {
       imagePixels(state.bitmap).data.slice(offset, offset + 3),
     );
     $("pixel").textContent =
-      `Frame ${state.frame} · ${state.pixel.join(", ")} · Reference ${source.join(" / ")} → Output ${output.join(" / ")} · Δ ${output.map((v, c) => v - source[c]).join(" / ")}`;
+      `Frame ${state.frame}, dot ${state.pixel.join(", ")}: should be ${source.join(", ")}, came out ${output.join(", ")}.`;
   }
   function rows(id, pairs) {
     $(id).replaceChildren(
@@ -772,18 +759,18 @@ function initialize() {
     }
     const x = (index) => 14 + (index / Math.max(1, values.length - 1)) * 252;
     const y = (value) => 100 - ((value - min) / (max - min)) * 82;
-    node("line", { x1: 14, x2: 266, y1: y(0), y2: y(0), stroke: "#505747" });
+    node("line", { x1: 14, x2: 266, y1: y(0), y2: y(0), stroke: "#14213a55" });
     node("polyline", {
       points: values.map((value, index) => `${x(index)},${y(value)}`).join(" "),
       fill: "none",
-      stroke: "#cad887",
-      "stroke-width": 1.4,
+      stroke: "#28497f",
+      "stroke-width": 3,
     });
     node("circle", {
       cx: x(selected),
       cy: y(values[selected]),
-      r: 3.5,
-      fill: "#f4a67e",
+      r: 6,
+      fill: "#d61f33",
     });
     node("text", { x: 14, y: 122 }).textContent = `0`;
     node("text", { x: 266, y: 122, "text-anchor": "end" }).textContent =
@@ -804,7 +791,7 @@ function initialize() {
       ).values(),
     ];
     $("palette-label").textContent =
-      `Frame ${state.frame} · ${unique.length} distinct entries / ${colors.length} slots`;
+      `${unique.length} colours in frame ${state.frame}`;
     $("palette-grid").replaceChildren(
       ...unique.map(({ color, index }) => {
         const swatch = element("button");
@@ -812,7 +799,7 @@ function initialize() {
         const hex =
           "#" +
           color.map((value) => value.toString(16).padStart(2, "0")).join("");
-        swatch.title = `Table entry ${index}: ${hex}, RGB ${color.join(" / ")}`;
+        swatch.title = `Colour ${index}: ${hex}`;
         swatch.setAttribute("aria-label", swatch.title);
         swatch.addEventListener("click", () => {
           $("pixel").textContent = swatch.title;
@@ -822,54 +809,48 @@ function initialize() {
     );
     rows("palette-details", [
       [
-        "Scope",
-        report.options.palette === "global" ? "Whole clip" : "Per frame",
+        "Picked",
+        report.options.palette === "global" ? "Once" : "For every frame",
       ],
-      ["Visible colors", frame.visible_colors],
-      ["Local table", block.local_palette ? "Yes" : "Uses global table"],
-      ["Transparent index", block.transparent_index ?? "None"],
-      ["Disposal", `${block.disposal} / keep canvas`],
-      ["Image rectangle", block.rectangle.join(" / ")],
-      ["Encoded bytes", formatBytes(report.output.bytes)],
+      ["Used in this frame", frame.visible_colors],
+      ["Size of the GIF", formatBytes(report.output.bytes)],
     ]);
     rows("timing-details", [
-      ["Source PTS", `${frame.source_pts} × 1/24 s`],
-      ["GIF boundary", `${frame.gif_start_cs * 10} ms`],
-      ["Boundary error", `${frame.boundary_error_ms.toFixed(3)} ms`],
-      ["Frame delay", `${frame.delay_cs * 10} ms`],
-      ["Total duration", `${(report.output.duration_cs / 100).toFixed(3)} s`],
-      ["Total error", `${report.quality.duration_error_ms.toFixed(3)} ms`],
-      ["Loop extension", "Infinite (0)"],
+      ["Starts at", `${(frame.gif_start_cs / 100).toFixed(2)} s`],
+      ["Out of step by", `${frame.boundary_error_ms.toFixed(1)} thousandths`],
+      ["Stays for", `${frame.delay_cs} hundredths`],
+      ["Whole GIF", `${(report.output.duration_cs / 100).toFixed(2)} s`],
+      [
+        "Out by the end",
+        `${report.quality.duration_error_ms.toFixed(1)} thousandths`,
+      ],
     ]);
     rows("quality-details", [
-      ["This frame MSE", frame.rgb_mse.toFixed(3)],
-      ["Whole clip MSE", report.quality.rgb_mse.toFixed(3)],
+      ["This frame", frame.rgb_mse.toFixed(1)],
+      ["Whole film", report.quality.rgb_mse.toFixed(1)],
       [
-        "RGB PSNR",
-        `${report.quality.rgb_psnr_db?.toFixed(3) ?? "Lossless"} dB`,
+        "Signal over noise",
+        `${report.quality.rgb_psnr_db?.toFixed(1) ?? "Perfect"} dB`,
       ],
+      ["Flicker", report.quality.temporal_residual_mse.toFixed(1)],
       [
-        "Temporal residual MSE",
-        report.quality.temporal_residual_mse.toFixed(3),
+        "Too red, green, blue",
+        report.quality.rgb_bias.map((value) => value.toFixed(1)).join(", "),
       ],
-      [
-        "R / G / B bias",
-        report.quality.rgb_bias.map((value) => value.toFixed(2)).join(" / "),
-      ],
-      ["Pillow ↔ FFmpeg", "Every pixel equal"],
-      ["Native encode", `${report.invocations.encode.seconds.toFixed(3)} s`],
+      ["Two programs agree", "On every dot"],
+      ["Took", `${report.invocations.encode.seconds.toFixed(1)} s`],
     ]);
     chart(
       "timing",
       report.frames.map((f) => f.boundary_error_ms),
-      "GIF boundary error in milliseconds",
+      "How far out of step, in thousandths of a second",
       state.frame,
       true,
     );
     chart(
       "error-chart",
       report.frames.map((f) => f.rgb_mse),
-      "Encoded-RGB mean squared error",
+      "How wrong each frame is",
       state.frame,
     );
   }
@@ -891,7 +872,7 @@ function initialize() {
       else if (row) {
         $("verification").textContent = row.phase;
         if (["cancelled", "failed", "interrupted"].includes(row.status))
-          notice(row.error || "Run cancelled. No partial output is exported.");
+          notice(row.error || "Stopped. Nothing half-finished is kept.");
       }
     }
   }
@@ -907,7 +888,6 @@ function initialize() {
     $("bayer-value").textContent = $("bayer-scale").value;
     $("bayer-field").hidden = $("dither").value !== "bayer";
   }
-  $("settings-open").addEventListener("click", openSettings);
   $("new-run").addEventListener("click", openSettings);
   $("settings-close").addEventListener("click", closeSettings);
   $("settings").addEventListener("close", () =>
@@ -933,7 +913,7 @@ function initialize() {
     const ticket = selection.value;
     state.pendingKey ??= crypto.randomUUID();
     $("encode-submit").disabled = true;
-    $("form-status").textContent = "Submitting frozen settings…";
+    $("form-status").textContent = "Sending it off";
     try {
       const run = await post("/api/runs", {
         request_id: state.pendingKey,
@@ -1018,10 +998,7 @@ function initialize() {
           run.options.source === state.source && run.status === "completed",
       );
       if (candidate) await selectRun(candidate.id);
-      else
-        notice(
-          "No retained results yet. Run scripts/qualify.py, or encode a source clip.",
-        );
+      else notice("Nothing here yet. Press Try another to make one.");
       setInterval(() => {
         if (
           state.runs.some((run) => ["queued", "running"].includes(run.status))

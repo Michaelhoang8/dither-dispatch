@@ -3,19 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Dither Dispatch</title>
+    <title>Just one picture</title>
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="/studio/legacy.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
     <header>
-      <h1>Dither Dispatch</h1>
+      <h1>Just one picture</h1>
       <div class="actions">
-        <a href="/">Animation workbench</a>
-        <button id="upload">Open image</button
-        ><button id="example">Example</button
-        ><button id="png">Download PNG</button>
+        <a href="/">Back to the film</a>
+        <button id="upload">Use your own</button
+        ><button id="example">The example</button
+        ><button id="png">Save it</button>
       </div>
       <input
         hidden
@@ -26,12 +25,12 @@
     </header>
     <main>
       <div class="print-bar">
-        <span id="source-label">PROCEDURAL LANDSCAPE</span>
-        <div class="methods" aria-label="Print method">
-          <button data-method="nearest">Nearest</button
-          ><button data-method="ordered">Ordered</button
+        <span id="source-label">A made-up landscape</span>
+        <div class="methods" aria-label="How to fake the colours">
+          <button data-method="nearest">Nearest colour</button
+          ><button data-method="ordered">Dotted</button
           ><button data-method="diffusion" aria-pressed="true">
-            Diffusion
+            Pass mistakes on
           </button>
         </div>
         <span id="dimensions"></span>
@@ -39,7 +38,7 @@
       <div class="workspace">
         <section class="prints">
           <figure>
-            <figcaption>01 / ORIGINAL</figcaption>
+            <figcaption>Before</figcaption>
             <canvas
               id="source"
               width="192"
@@ -48,7 +47,7 @@
             ></canvas>
           </figure>
           <figure>
-            <figcaption id="output-label">02 / DIFFUSION</figcaption>
+            <figcaption id="output-label">After</figcaption>
             <div class="output-stage">
               <div class="output-image">
                 <span id="pixel-marker" aria-hidden="true"></span
@@ -58,43 +57,41 @@
                   height="144"
                   tabindex="0"
                   role="img"
-                  aria-label="Quantized print; arrow keys inspect pixels"
+                  aria-label="The picture in a few inks; arrow keys move between dots"
                 ></canvas>
               </div>
             </div>
-            <p>
-              Click a pixel to inspect. Arrow keys move the inspection point.
-            </p>
+            <p>Press on it to look at one dot.</p>
           </figure>
         </section>
 
-        <section class="settings" aria-label="Print settings">
+        <section class="settings" aria-label="Inks and dots">
           <div>
             <label
-              >Ink set<select id="palette">
-                <option value="press">Evening press</option>
-                <option value="mono">Black & paper</option>
-                <option value="moss">Moss archive</option>
-                <option value="custom">Custom inks</option>
+              >Inks<select id="palette">
+                <option value="press">Evening</option>
+                <option value="mono">Black and white</option>
+                <option value="moss">Moss</option>
+                <option value="custom">Your own</option>
               </select></label
             >
             <div id="swatches"></div>
             <label
-              >Palette colors<input
+              >Or type them<input
                 id="colors"
                 value="#172b45 #cf6148 #e6b57b #f5ead7"
                 spellcheck="false" /></label
-            ><button id="apply-colors">Set inks</button>
+            ><button id="apply-colors">Use these</button>
           </div>
           <div>
             <label
-              >Ordered pattern<select id="size">
+              >Size of the dots’ pattern<select id="size">
                 <option>2</option>
                 <option>4</option>
                 <option selected>8</option>
               </select></label
             ><label
-              >Ordered spread <output id="spread-label">128</output
+              >How strong it is <output id="spread-label">128</output
               ><input
                 id="strength"
                 type="range"
@@ -102,32 +99,29 @@
                 max="255"
                 value="128" /></label
             ><label class="check"
-              ><input id="serpentine" type="checkbox" checked /> Alternate
-              diffusion row direction</label
+              ><input id="serpentine" type="checkbox" checked /> Zigzag down the
+              page</label
             >
             <p>
-              Settings recompute all three methods. Source pixels are flattened
-              onto white. Processing uses encoded RGB values, not linear-light
-              color.
+              All three ways are worked out every time, so you can flip between
+              them.
             </p>
           </div>
           <div class="inspection">
-            <p class="small">PIXEL INSPECTOR</p>
+            <h2>One dot</h2>
             <div class="loupe-row">
               <canvas
                 id="loupe"
                 width="144"
                 height="144"
-                aria-label="Nearest-neighbor enlargement of inspected print pixels"
+                aria-label="The dot and its neighbours, blown up"
               ></canvas>
               <div>
                 <strong id="pixel-position"></strong>
                 <p id="pixel-values"></p>
               </div>
             </div>
-            <p id="pixel-help">
-              A 9 × 9 neighborhood, enlarged without smoothing.
-            </p>
+            <p id="pixel-help">Nine dots by nine.</p>
           </div>
         </section>
       </div>
@@ -135,28 +129,26 @@
       <p id="error" role="alert"></p>
       <section class="evidence">
         <div>
-          <h2>Method comparison</h2>
+          <h2>How wrong is each?</h2>
           <p>
-            Nearest-color selection minimizes raw RGB squared error. Dithering
-            redistributes that error spatially. These numbers describe pixels,
-            not perceived print quality.
+            Nearest colour always scores best dot by dot, and looks the worst.
+            Your eye blends dots together, and a score like this can’t.
           </p>
           <table>
             <thead>
               <tr>
-                <th>Method</th>
-                <th>RGB MSE</th>
-                <th>PSNR</th>
-                <th>Mean source − print (RGB)</th>
+                <th>Way</th>
+                <th>How wrong</th>
+                <th>Signal over noise</th>
+                <th>Off by, on average</th>
               </tr>
             </thead>
             <tbody id="metrics"></tbody>
           </table>
-          <p id="balance"></p>
         </div>
         <div>
           <details>
-            <summary>Process notes</summary>
+            <summary>How it works</summary>
             <p>
               Nearest uses squared Euclidean distance in encoded RGB; ties
               choose the first ink. Ordered dithering adds a centered Bayer
@@ -178,16 +170,16 @@
             </p>
           </details>
           <details>
-            <summary>Session and evidence</summary>
+            <summary>Save your place</summary>
             <p>
               A session includes source RGB bytes and settings. Evidence
               contains all three output byte arrays, palette usage, metrics, and
               SHA-256 fingerprints. Nothing is uploaded.
             </p>
             <div class="actions">
-              <button id="save">Save session</button
-              ><button id="open">Open session</button
-              ><button id="evidence">Export evidence</button
+              <button id="save">Save it all</button
+              ><button id="open">Open a saved one</button
+              ><button id="evidence">Save the numbers</button
               ><input
                 hidden
                 id="session-file"

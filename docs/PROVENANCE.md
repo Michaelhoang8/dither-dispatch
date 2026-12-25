@@ -11,7 +11,7 @@
 
 Attribution: **(CC) Blender Foundation | studio.blender.org**. Derived GIFs, PNGs, filmstrips and screenshots change scaling, color interpretation, palette/dithering, timing and interface composition. They remain attributed CC BY 4.0 media. These are production lighting previews, not finished-film excerpts or original artwork authored by this project. No logos or unrelated material were imported.
 
-The exact [CC BY 4.0 legal-code bytes](../sources/CC-BY-4.0.txt) were reused from a previously verified local public-license copy because this turn's direct text fetch returned 403; its hash is in the manifest. Per-asset license verification is separate.
+The exact [CC BY 4.0 legal-code bytes](../sources/CC-BY-4.0.txt) were reused from a previously verified local public-license copy; its hash is in the manifest. Per-asset license verification is separate.
 
 ## Tools and transforms
 
@@ -21,14 +21,14 @@ Encoding pins imageio-ffmpeg 0.8.2, Pillow 12.0.0 and NumPy 2.3.5. The observed 
 
 FFmpeg's native implementation/license and imageio's wrapper/license remain third-party work. No executable is committed or relicensed as MIT. Python orchestration is not claimed as authored C++ codec work.
 
-## Fonts and evidence
+## Fonts and results
 
-Anybody and Commissioner are locally bundled under the SIL Open Font License. [Pinned upstream commit, exact hashes and author notices](../studio/fonts/provenance.json) are retained; runtime requires no external font requests.
+Pixelify Sans and Hind are bundled under the SIL Open Font License, with their licence files beside them. Nothing is fetched while it runs.
 
 The six comparisons include every frame of the two clips. Their media/reports are actual native output. The independent oracle reconstructs references and statistics without application imports, while still using FFmpeg for the declared transform and Pillow/NumPy for decoding/arithmetic.
 
-The owner-loss drill uses an explicitly authored slow black fixture solely to observe lifetime/recovery. Small unit GIF fixtures exercise malformed structures. Neither is included in real-footage quality results. Browser screenshots are actual application states, individually described in their manifest. Hosted captures/recordings receive separate actual-run provenance after execution.
+The owner-loss drill uses an explicitly authored slow black fixture solely to observe lifetime/recovery. Small unit GIF fixtures exercise malformed structures. Neither is included in real-footage quality results.
 
-The [actual browser session](../evidence/browser-session.json) began on 2026-11-30 at 00:17:14 UTC. Its Café encode and three native downloads were reconciled against source bytes, all 151 composited frames and the read-only local ledger. A second Restaurant encode was actually cancelled during validation; a separate verifier checked the seven audit events, absent stage, denied exports and a post-cancellation process snapshot. These checks are distinct from the controlled owner-loss drill.
+## The stitching page
 
-Nine final JPEGs were captured through the parent browser-control session. The completed-output views were recaptured after a filmstrip-loading correction; cancellation and mobile were captured after a subsequent empty-state description correction. Both changes affect presentation only. The method digest and all completed media remain unchanged. The exact final interface hashes are recorded for identification, without asserting that earlier captures executed the later empty-state handler. No local browser recording is claimed; hosted recording remains pending an actual CI run.
+Photos: The Metropolitan Museum of Art, Open Access (CC0), objects 186177, 205482, 14344 and 186683. Thread colours are the Janome chart in [pyembroidery](https://github.com/EmbroidePy/pyembroidery) 1.5.1 (MIT). The Tajima DST bit layout follows the same project's documentation; the writer here is new, and pyembroidery is used in the tests to read its files back.

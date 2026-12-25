@@ -4,7 +4,7 @@
 *.gif -text
 *.mp4 -text
 *.webm -text
-*.ttf -text
+*.woff2 binary
+*.webp binary
 sources/CC-BY-4.0.txt -text -whitespace
-studio/fonts/*OFL.txt -text -whitespace
-evidence/ci/** -text -whitespace
+*OFL.txt -text -whitespace

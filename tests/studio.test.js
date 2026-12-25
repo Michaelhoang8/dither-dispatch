@@ -225,7 +225,7 @@ test("actual pending-selection handler clears old chart descriptions and frame c
     assert.equal(node(name).cleared, true);
     assert.equal(
       node(name).attributes["aria-label"],
-      "No verified output selected",
+      "Nothing to show yet",
     );
   }
   for (const name of ["frame", "previous", "next", "play"])

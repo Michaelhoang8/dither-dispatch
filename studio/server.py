@@ -34,6 +34,17 @@ def strict_object(raw):
     return value
 
 
+APP_RULES = (
+    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; "
+    "connect-src 'self'; worker-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+)
+# The stitching page is one closed file: everything it needs is inside it, and it can't fetch anything.
+PAGE_RULES = (
+    "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; "
+    "font-src data:; frame-ancestors 'none'; base-uri 'none'"
+)
+
+
 class Server(ThreadingHTTPServer):
     daemon_threads = True
     request_queue_size = 8
@@ -58,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
-    def send(self, body, content_type="application/json", status=200, filename=None):
+    def send(self, body, content_type="application/json", status=200, filename=None, rules=APP_RULES):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
@@ -67,7 +78,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+            rules,
         )
         if filename:
             self.send_header(
@@ -238,6 +249,7 @@ class Handler(BaseHTTPRequestHandler):
             assets = {
                 "/": ("studio/index.html", "text/html"),
                 "/legacy": ("index.html", "text/html"),
+                "/stitch": ("stitch/index.html", "text/html"),
             }
             for name in ("app.js", "worker.js", "core.js"):
                 assets["/" + name] = (name, "text/javascript")
@@ -245,20 +257,23 @@ class Handler(BaseHTTPRequestHandler):
             for name, mime in (
                 ("app.js", "text/javascript"),
                 ("style.css", "text/css"),
-                ("legacy.css", "text/css"),
             ):
                 assets["/studio/" + name] = ("studio/" + name, mime)
-            for font in (ROOT / "studio/fonts").glob("*.ttf"):
+            for font in (ROOT / "studio/fonts").glob("*.woff2"):
                 assets["/studio/fonts/" + font.name] = (
                     font.relative_to(ROOT).as_posix(),
-                    "font/ttf",
+                    "font/woff2",
                 )
             for source in engine.sources.values():
                 assets["/" + source["file"]] = (source["file"], "video/mp4")
             if path not in assets:
                 raise Missing("Unknown resource")
             name, mime = assets[path]
-            return self.send((ROOT / name).read_bytes(), mime)
+            return self.send(
+                (ROOT / name).read_bytes(),
+                mime,
+                rules=PAGE_RULES if path == "/stitch" else APP_RULES,
+            )
         except Missing as error:
             self.send(json_bytes({"error": str(error)}), status=404)
         except (Conflict, Busy) as error:
@@ -288,7 +303,7 @@ def main():
     args = parser.parse_args()
     engine = Engine(args.runtime)
     server = Server(("127.0.0.1", args.port), engine)
-    print(f"Dither Dispatch: http://127.0.0.1:{server.server_port}", flush=True)
+    print(f"Not many colours: http://127.0.0.1:{server.server_port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
